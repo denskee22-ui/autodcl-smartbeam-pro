@@ -1,7 +1,7 @@
 ; Inno Setup 6 script — AutoDCL SmartBeam Pro
 ; Build: scripts\build-release.ps1  (publishes the exe, then runs ISCC with this script)
 #define AppName "AutoDCL SmartBeam Pro"
-#define AppVersion "0.1.1"
+#define AppVersion "0.1.2"
 #define AppExe "AutoDCL-SmartBeam-Pro.exe"
 #ifndef PublishDir
   #define PublishDir "..\artifacts\publish"

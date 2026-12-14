@@ -31,7 +31,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 Output:
 
 - `artifacts/publish/AutoDCL-SmartBeam-Pro.exe` (self-contained, win-x64);
-- `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.1.exe`.
+- `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.2.exe`.
 
 Neither is signed. Add Authenticode signing (`signtool`) before distribution.
 
