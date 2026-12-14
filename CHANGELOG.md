@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Unreadable dropdowns.** Every dropdown (headlamp technology, traffic side, customer, vehicle, target rule, workstation address, history and comparison pickers) showed light text on a light background, both closed and when opened. They now use the dark instrument theme, with hover and selected-item highlighting.
+- **Unreadable right-click menu.** The Cut / Copy / Paste menu in text boxes had the same problem and is now dark.
+- Scroll bars (dropdown lists, tables, pages) are now slim dark bars instead of the stock light ones.
+
 ## [0.1.2] — 2026-12-15 — Pairing address fix (unvalidated)
 
 ### Fixed
