@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.3] — 2026-12-15 — Readable dropdowns (unvalidated)
 
 ### Fixed
 - **Unreadable dropdowns.** Every dropdown (headlamp technology, traffic side, customer, vehicle, target rule, workstation address, history and comparison pickers) showed light text on a light background, both closed and when opened. They now use the dark instrument theme, with hover and selected-item highlighting.

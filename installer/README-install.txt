@@ -1,4 +1,4 @@
-AutoDCL SmartBeam Pro 0.1.2 - ENGINEERING PROTOTYPE
+AutoDCL SmartBeam Pro 0.1.3 - ENGINEERING PROTOTYPE
 
 Please read before installing:
 
