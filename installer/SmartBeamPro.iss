@@ -1,7 +1,7 @@
 ; Inno Setup 6 script — AutoDCL SmartBeam Pro
 ; Build: scripts\build-release.ps1  (publishes the exe, then runs ISCC with this script)
 #define AppName "AutoDCL SmartBeam Pro"
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 #define AppExe "AutoDCL-SmartBeam-Pro.exe"
 #ifndef PublishDir
   #define PublishDir "..\artifacts\publish"
@@ -28,7 +28,7 @@ MinVersion=10.0.17763
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern
-LicenseFile=..\installer\EULA-preliminary.txt
+LicenseFile=..\LICENSE
 InfoBeforeFile=..\installer\README-install.txt
 
 [Languages]
@@ -39,6 +39,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "{#PublishDir}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "..\docs\third-party-licences.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\docs\feasibility-study.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\CALIBRATION.md"; DestDir: "{app}\docs"; Flags: ignoreversion

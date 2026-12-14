@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1] — 2026-12-15 — Licence update (unvalidated)
+
+### Changed
+- Added a proprietary, all-rights-reserved `LICENSE`. The installer now shows it on its licence page and installs it as `LICENSE.txt`.
+- Removed the placeholder `installer/EULA-preliminary.txt`. Its prototype safety notice now appears on the installer's information page (`installer/README-install.txt`).
+- Version 0.1.1 everywhere in the Windows app, PDF reports and installer. No measurement, protocol or UI changes.
+
 ## [0.1.0] — 2026-12-15 — Engineering prototype (unvalidated)
 
 ### Added
