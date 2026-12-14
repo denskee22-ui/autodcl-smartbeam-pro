@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Connect device** now defaults the pairing address to a real Wi-Fi/Ethernet adapter with a default gateway. Previously it took the first address Windows listed, which could be a Hyper-V/WSL virtual switch (for example `192.168.176.1`) that a phone cannot reach. Virtual and VPN adapters are still offered, at the end of the list. 5 new tests (63 in total).
+
 ## [0.1.1] — 2026-12-15 — Licence update (unvalidated)
 
 ### Changed

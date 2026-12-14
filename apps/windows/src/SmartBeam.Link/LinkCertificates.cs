@@ -46,13 +46,55 @@ public static class LinkCertificates
 
     public static string Fingerprint(X509Certificate2 cert) => Convert.ToHexString(SHA256.HashData(cert.RawData)).ToLowerInvariant();
 
-    /// <summary>Private IPv4 addresses of active, non-loopback interfaces (candidates for the QR code).</summary>
-    public static IReadOnlyList<string> LocalIPv4Addresses() =>
-        NetworkInterface.GetAllNetworkInterfaces()
-            .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-            .SelectMany(n => n.GetIPProperties().UnicastAddresses)
-            .Where(a => a.Address.AddressFamily == AddressFamily.InterNetwork && IsPrivate(a.Address))
-            .Select(a => a.Address.ToString()).Distinct().ToList();
+    /// <summary>
+    /// Private IPv4 addresses of active, non-loopback interfaces (candidates for the QR code), best first.
+    /// The phone must reach the first entry over the workshop network, so real Wi-Fi/Ethernet adapters with a
+    /// default gateway come before virtual switches (Hyper-V, WSL, Docker), VPNs and adapters without a gateway.
+    /// </summary>
+    public static IReadOnlyList<string> LocalIPv4Addresses()
+    {
+        var candidates = new List<AddressCandidate>();
+        foreach (var n in NetworkInterface.GetAllNetworkInterfaces())
+        {
+            if (n.OperationalStatus != OperationalStatus.Up || n.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
+            IPInterfaceProperties props;
+            try { props = n.GetIPProperties(); } catch (NetworkInformationException) { continue; }
+            bool gateway = props.GatewayAddresses.Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork && !g.Address.Equals(IPAddress.Any));
+            foreach (var a in props.UnicastAddresses)
+                if (a.Address.AddressFamily == AddressFamily.InterNetwork && IsPrivate(a.Address))
+                    candidates.Add(new AddressCandidate(a.Address.ToString(), n.Name, n.Description, n.NetworkInterfaceType, gateway));
+        }
+        return RankAddresses(candidates);
+    }
+
+    /// <summary>One IPv4 address on one adapter, as seen when choosing the pairing address.</summary>
+    public sealed record AddressCandidate(string Address, string InterfaceName, string Description, NetworkInterfaceType Type, bool HasDefaultGateway);
+
+    private static readonly string[] VirtualMarkers =
+        ["vEthernet", "Hyper-V", "Default Switch", "WSL", "VirtualBox", "VMware", "Docker", "Virtual", "Loopback",
+         "TAP-", "Tailscale", "ZeroTier", "WireGuard", "OpenVPN", "VPN", "Npcap", "Bluetooth"];
+
+    /// <summary>Orders candidates best first; distinct addresses only. Pure, so it can be unit-tested.</summary>
+    public static IReadOnlyList<string> RankAddresses(IEnumerable<AddressCandidate> candidates) =>
+        candidates
+            .Select((c, i) => (c, i, score: Score(c)))
+            .OrderByDescending(x => x.score).ThenBy(x => x.i)
+            .Select(x => x.c.Address).Distinct().ToList();
+
+    private static int Score(AddressCandidate c)
+    {
+        bool isVirtual = VirtualMarkers.Any(m => c.InterfaceName.Contains(m, StringComparison.OrdinalIgnoreCase)
+                                              || c.Description.Contains(m, StringComparison.OrdinalIgnoreCase))
+                         || c.Type is NetworkInterfaceType.Tunnel or NetworkInterfaceType.Ppp;
+        bool physical = c.Type is NetworkInterfaceType.Wireless80211 or NetworkInterfaceType.Ethernet
+            or NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.FastEthernetT or NetworkInterfaceType.FastEthernetFx;
+        int s = 0;
+        if (c.HasDefaultGateway) s += 4;
+        if (physical) s += 2;
+        if (c.Type == NetworkInterfaceType.Wireless80211) s += 1; // phones join Wi-Fi; prefer it when both are equal
+        if (isVirtual) s -= 8;
+        return s;
+    }
 
     private static bool IsPrivate(IPAddress ip)
     {
