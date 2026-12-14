@@ -1,6 +1,6 @@
 # AutoDCL SmartBeam Pro
 
-**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.3**
+**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.4**
 
 An iPhone 15 Pro or newer (LiDAR-equipped) on an adjustable stand images the vehicle's beam on a calibrated screen. A Windows workstation app registers the screen and detects the cut-off, elbow and hot-spot. It computes vertical/horizontal aim with expanded uncertainty and guides the technician to the selected target.
 
@@ -55,7 +55,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | 1 | Windows source | `apps/windows/` |
 | 2 | iOS source | `apps/ios/` (not compiled) |
 | 3 | `AutoDCL-SmartBeam-Pro.exe` | `artifacts/publish/` (build output) |
-| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.3.exe` (build output) |
+| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.4.exe` (build output) |
 | 5 | Xcode project & deployment | `apps/ios/project.yml`, `apps/ios/README.md` |
 | 6 | Simulation mode | `SmartBeam.Simulation`, `--demo` |
 | 7 | Calibration target design | `assets/calibration-target/`, `hardware/calibration-screen-specification.md` |

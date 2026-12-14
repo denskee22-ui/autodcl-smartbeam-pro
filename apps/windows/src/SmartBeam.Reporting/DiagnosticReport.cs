@@ -32,7 +32,7 @@ public sealed record ReportData
     public string Notes { get; init; } = "";
     public string SignatureName { get; init; } = "";
     public bool ContainsSimulatedData { get; init; }
-    public string SoftwareVersion { get; init; } = "0.1.3";
+    public string SoftwareVersion { get; init; } = "0.1.4";
 }
 
 /// <summary>

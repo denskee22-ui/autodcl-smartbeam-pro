@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.4] — 2026-12-15 — Copyright holder (unvalidated)
+
+### Changed
+- The copyright holder in `LICENSE`, shown on the installer's licence page and installed as `LICENSE.txt`, is now Dennis Laxamana.
+- Version 0.1.4 in the Windows app, PDF reports and installer. No other changes.
+
 ## [0.1.3] — 2026-12-15 — Readable dropdowns (unvalidated)
 
 ### Fixed
