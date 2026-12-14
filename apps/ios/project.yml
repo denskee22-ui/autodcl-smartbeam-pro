@@ -1,0 +1,77 @@
+# XcodeGen spec — generate with `xcodegen generate` (see README.md).
+# No remote Swift packages; SmartBeamKit is a local package in this folder.
+name: SmartBeam
+options:
+  bundleIdPrefix: com.autodcl
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your team in Xcode (Signing & Capabilities) or here:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+packages:
+  SmartBeamKit:
+    path: SmartBeamKit
+targets:
+  SmartBeam:
+    type: application
+    platform: iOS
+    sources:
+      - path: SmartBeam
+    dependencies:
+      - package: SmartBeamKit
+      - sdk: ARKit.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreMotion.framework
+      - sdk: Network.framework
+      - sdk: Security.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autodcl.smartbeam
+        PRODUCT_NAME: SmartBeam
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: SmartBeam/Info.plist
+      properties:
+        CFBundleDisplayName: SmartBeam
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSupportsIndirectInputEvents: true
+        NSCameraUsageDescription: "SmartBeam uses the camera to scan the pairing code, to align the phone with the aiming screen (ARKit/LiDAR) and to capture images of the headlamp beam pattern for the workstation."
+        NSLocalNetworkUsageDescription: "SmartBeam connects to the SmartBeam Pro workstation on your local network to send measurement images and receive capture commands."
+        NSBonjourServices: [_smartbeam._tcp]
+        # Core Motion device-motion (attitude/gravity/rotation rate) needs no usage string;
+        # NSMotionUsageDescription is only required for CMMotionActivity / pedometer, which are not used.
+  SmartBeamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SmartBeamTests
+    # Hosted by the app (XcodeGen sets TEST_HOST/BUNDLE_LOADER automatically for an application dependency).
+    # SmartBeamKit logic is tested separately with `swift test` (SmartBeamKit/Tests); it is not linked
+    # into this bundle a second time to avoid duplicate class definitions.
+    dependencies:
+      - target: SmartBeam
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.autodcl.smartbeam.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SmartBeam:
+    build:
+      targets:
+        SmartBeam: all
+        SmartBeamTests: [test]
+    test:
+      targets:
+        - SmartBeamTests

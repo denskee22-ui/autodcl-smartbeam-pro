@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<title>SmartBeam default screen layout 1:20</title>
+<rect x="0" y="0" width="297" height="210" fill="#ffffff"/>
+<text x="148.50" y="10.00" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="middle" fill="#000">Screen layout 'Prototype 6-marker 2400x1200' - scale 1:20 on A4 landscape (schematic; values must be surveyed)</text>
+<line x1="68.500" y1="175.000" x2="228.500" y2="175.000" stroke="#000" stroke-width="0.4"/>
+<text x="228.50" y="179.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.6px;font-weight:normal" text-anchor="end" fill="#000">Y = 0 screen floor reference</text>
+<line x1="148.500" y1="180.000" x2="148.500" y2="90.000" stroke="#c00" stroke-width="0.2" stroke-dasharray="3 1 0.6 1"/>
+<text x="149.50" y="183.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.6px;font-weight:normal" text-anchor="start" fill="#c00">X = 0 (vehicle centre line)</text>
+<rect x="83.50" y="97.50" width="130.00" height="65.00" fill="#f4f4f4" stroke="#000" stroke-width="0.35"/>
+<text x="118.50" y="130.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.5px;font-weight:normal" text-anchor="middle" fill="#000">rectified window 2600 x 1300 mm @ 4 mm/px</text>
+<circle cx="88.500" cy="100.000" r="1.500" fill="#111"/>
+<text x="89.50" y="105.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="start" fill="#222"><tspan font-weight="bold">1</tspan> (-1200, 1500)</text>
+<circle cx="148.500" cy="100.000" r="1.500" fill="#111"/>
+<text x="149.50" y="105.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="start" fill="#222"><tspan font-weight="bold">2</tspan> (+0, 1500)</text>
+<circle cx="208.500" cy="100.000" r="1.500" fill="#111"/>
+<text x="207.50" y="105.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="end" fill="#222"><tspan font-weight="bold">3</tspan> (+1200, 1500)</text>
+<circle cx="88.500" cy="160.000" r="1.500" fill="#111"/>
+<text x="89.50" y="157.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="start" fill="#222"><tspan font-weight="bold">4</tspan> (-1200, 300)</text>
+<circle cx="148.500" cy="160.000" r="1.500" fill="#111"/>
+<text x="149.50" y="157.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="start" fill="#222"><tspan font-weight="bold">5</tspan> (+0, 300)</text>
+<circle cx="208.500" cy="160.000" r="1.500" fill="#111"/>
+<text x="207.50" y="157.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="end" fill="#222"><tspan font-weight="bold">6</tspan> (+1200, 300)</text>
+<line x1="88.500" y1="91.500" x2="148.500" y2="91.500" stroke="#000" stroke-width="0.2"/>
+<line x1="88.500" y1="90.000" x2="88.500" y2="93.000" stroke="#000" stroke-width="0.2"/>
+<line x1="148.500" y1="90.000" x2="148.500" y2="93.000" stroke="#000" stroke-width="0.2"/>
+<text x="118.50" y="90.30" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">1200</text>
+<line x1="148.500" y1="91.500" x2="208.500" y2="91.500" stroke="#000" stroke-width="0.2"/>
+<line x1="148.500" y1="90.000" x2="148.500" y2="93.000" stroke="#000" stroke-width="0.2"/>
+<line x1="208.500" y1="90.000" x2="208.500" y2="93.000" stroke="#000" stroke-width="0.2"/>
+<text x="178.50" y="90.30" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">1200</text>
+<line x1="83.500" y1="83.500" x2="213.500" y2="83.500" stroke="#000" stroke-width="0.2"/>
+<line x1="83.500" y1="82.000" x2="83.500" y2="85.000" stroke="#000" stroke-width="0.2"/>
+<line x1="213.500" y1="82.000" x2="213.500" y2="85.000" stroke="#000" stroke-width="0.2"/>
+<text x="148.50" y="82.30" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">2600 (window)</text>
+<line x1="77.500" y1="160.000" x2="77.500" y2="100.000" stroke="#000" stroke-width="0.2"/>
+<line x1="76.000" y1="160.000" x2="79.000" y2="160.000" stroke="#000" stroke-width="0.2"/>
+<line x1="76.000" y1="100.000" x2="79.000" y2="100.000" stroke="#000" stroke-width="0.2"/>
+<text x="76.00" y="130.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px" text-anchor="middle" transform="rotate(-90 76.00 130.00)">1200</text>
+<line x1="69.500" y1="175.000" x2="69.500" y2="160.000" stroke="#000" stroke-width="0.2"/>
+<line x1="68.000" y1="175.000" x2="71.000" y2="175.000" stroke="#000" stroke-width="0.2"/>
+<line x1="68.000" y1="160.000" x2="71.000" y2="160.000" stroke="#000" stroke-width="0.2"/>
+<text x="68.00" y="167.50" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px" text-anchor="middle" transform="rotate(-90 68.00 167.50)">300</text>
+<line x1="69.500" y1="100.000" x2="69.500" y2="97.500" stroke="#000" stroke-width="0.2"/>
+<line x1="68.000" y1="100.000" x2="71.000" y2="100.000" stroke="#000" stroke-width="0.2"/>
+<line x1="68.000" y1="97.500" x2="71.000" y2="97.500" stroke="#000" stroke-width="0.2"/>
+<text x="68.00" y="98.75" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px" text-anchor="middle" transform="rotate(-90 68.00 98.75)">50</text>
+<line x1="221.500" y1="175.000" x2="221.500" y2="162.500" stroke="#000" stroke-width="0.2"/>
+<line x1="220.000" y1="175.000" x2="223.000" y2="175.000" stroke="#000" stroke-width="0.2"/>
+<line x1="220.000" y1="162.500" x2="223.000" y2="162.500" stroke="#000" stroke-width="0.2"/>
+<text x="220.00" y="168.75" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px" text-anchor="middle" transform="rotate(-90 220.00 168.75)">250</text>
+<line x1="229.500" y1="175.000" x2="229.500" y2="97.500" stroke="#000" stroke-width="0.2"/>
+<line x1="228.000" y1="175.000" x2="231.000" y2="175.000" stroke="#000" stroke-width="0.2"/>
+<line x1="228.000" y1="97.500" x2="231.000" y2="97.500" stroke="#000" stroke-width="0.2"/>
+<text x="228.00" y="136.25" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px" text-anchor="middle" transform="rotate(-90 228.00 136.25)">1550</text>
+<text x="15.00" y="197.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.6px;font-weight:normal" text-anchor="start" fill="#000">Dimensions in mm, screen frame (X right as seen from the driver's seat, Y up). Marker diameter 60 mm.</text>
+<text x="15.00" y="202.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.6px;font-weight:normal" text-anchor="start" fill="#000">Screen minimum 2.6 m x 1.4 m matte white (see hardware/calibration-screen-specification.md). Not a manufacturing drawing.</text>
+<line x1="200.000" y1="187.000" x2="250.000" y2="187.000" stroke="#000" stroke-width="0.6"/>
+<text x="225.00" y="185.50" style="font-family:Arial,Helvetica,sans-serif;font-size:2.2px;font-weight:normal" text-anchor="middle" fill="#000">50 mm on paper = 1000 mm on screen</text>
+</svg>

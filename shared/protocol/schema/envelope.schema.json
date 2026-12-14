@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autodcl.local/smartbeam/protocol/v1/envelope.schema.json",
+  "title": "SmartBeam link envelope v1",
+  "type": "object",
+  "required": ["v", "type", "seq", "ts", "dev", "body"],
+  "properties": {
+    "v": { "const": 1 },
+    "type": { "enum": ["hello", "pair_ok", "challenge", "auth", "auth_ok", "error", "telemetry", "capabilities", "frame", "command", "ack", "ping", "pong"] },
+    "seq": { "type": "integer", "minimum": 0 },
+    "ts": { "type": "integer", "description": "Unix epoch milliseconds, UTC" },
+    "dev": { "type": "string", "maxLength": 128 },
+    "body": { "type": "string", "description": "JSON text of the typed body; MAC covers these exact bytes" },
+    "mac": { "type": "string", "description": "Base64 HMAC-SHA256" }
+  },
+  "additionalProperties": false
+}

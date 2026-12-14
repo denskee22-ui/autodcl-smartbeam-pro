@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>SmartBeam fiducial sheet 60 mm</title>
+<rect x="0" y="0" width="210" height="297" fill="#ffffff"/>
+<text x="105.00" y="9.00" style="font-family:Arial,Helvetica,sans-serif;font-size:4.2px;font-weight:bold" text-anchor="middle" fill="#000">AutoDCL SmartBeam Pro - circular fiducials, 60 mm (prototype)</text>
+<text x="105.00" y="14.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.8px;font-weight:normal" text-anchor="middle" fill="#000">Print at 100 % (actual size), matte paper, no scaling. Survey each dot's centre after mounting.</text>
+<rect x="1.00" y="19.00" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="52.500" cy="58.833" r="30" fill="#111111"/>
+<line x1="84.500" y1="58.833" x2="90.333" y2="58.833" stroke="#000" stroke-width="0.3"/>
+<line x1="20.500" y1="58.833" x2="14.667" y2="58.833" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="90.833" x2="52.500" y2="96.667" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="26.833" x2="52.500" y2="21.000" stroke="#000" stroke-width="0.3"/>
+<text x="101.00" y="25.00" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 1</text>
+<text x="4.00" y="95.67" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=-1200 Y=1500 mm</text>
+<text x="4.00" y="92.67" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="106.00" y="19.00" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="157.500" cy="58.833" r="30" fill="#111111"/>
+<line x1="189.500" y1="58.833" x2="195.333" y2="58.833" stroke="#000" stroke-width="0.3"/>
+<line x1="125.500" y1="58.833" x2="119.667" y2="58.833" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="90.833" x2="157.500" y2="96.667" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="26.833" x2="157.500" y2="21.000" stroke="#000" stroke-width="0.3"/>
+<text x="206.00" y="25.00" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 2</text>
+<text x="109.00" y="95.67" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=+0 Y=1500 mm</text>
+<text x="109.00" y="92.67" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="1.00" y="100.67" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="52.500" cy="140.500" r="30" fill="#111111"/>
+<line x1="84.500" y1="140.500" x2="90.333" y2="140.500" stroke="#000" stroke-width="0.3"/>
+<line x1="20.500" y1="140.500" x2="14.667" y2="140.500" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="172.500" x2="52.500" y2="178.333" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="108.500" x2="52.500" y2="102.667" stroke="#000" stroke-width="0.3"/>
+<text x="101.00" y="106.67" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 3</text>
+<text x="4.00" y="177.33" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=+1200 Y=1500 mm</text>
+<text x="4.00" y="174.33" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="106.00" y="100.67" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="157.500" cy="140.500" r="30" fill="#111111"/>
+<line x1="189.500" y1="140.500" x2="195.333" y2="140.500" stroke="#000" stroke-width="0.3"/>
+<line x1="125.500" y1="140.500" x2="119.667" y2="140.500" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="172.500" x2="157.500" y2="178.333" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="108.500" x2="157.500" y2="102.667" stroke="#000" stroke-width="0.3"/>
+<text x="206.00" y="106.67" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 4</text>
+<text x="109.00" y="177.33" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=-1200 Y=300 mm</text>
+<text x="109.00" y="174.33" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="1.00" y="182.33" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="52.500" cy="222.167" r="30" fill="#111111"/>
+<line x1="84.500" y1="222.167" x2="90.333" y2="222.167" stroke="#000" stroke-width="0.3"/>
+<line x1="20.500" y1="222.167" x2="14.667" y2="222.167" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="254.167" x2="52.500" y2="260.000" stroke="#000" stroke-width="0.3"/>
+<line x1="52.500" y1="190.167" x2="52.500" y2="184.333" stroke="#000" stroke-width="0.3"/>
+<text x="101.00" y="188.33" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 5</text>
+<text x="4.00" y="259.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=+0 Y=300 mm</text>
+<text x="4.00" y="256.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="106.00" y="182.33" width="103.00" height="79.67" fill="none" stroke="#999" stroke-width="0.15" stroke-dasharray="2 1.5"/>
+<circle cx="157.500" cy="222.167" r="30" fill="#111111"/>
+<line x1="189.500" y1="222.167" x2="195.333" y2="222.167" stroke="#000" stroke-width="0.3"/>
+<line x1="125.500" y1="222.167" x2="119.667" y2="222.167" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="254.167" x2="157.500" y2="260.000" stroke="#000" stroke-width="0.3"/>
+<line x1="157.500" y1="190.167" x2="157.500" y2="184.333" stroke="#000" stroke-width="0.3"/>
+<text x="206.00" y="188.33" style="font-family:Arial,Helvetica,sans-serif;font-size:4.0px;font-weight:bold" text-anchor="end" fill="#000">ID 6</text>
+<text x="109.00" y="259.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">default X=+1200 Y=300 mm</text>
+<text x="109.00" y="256.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.3px;font-weight:normal" text-anchor="start" fill="#444">(re-survey)</text>
+<rect x="55.00" y="275.00" width="100" height="2" fill="#000"/>
+<line x1="55.000" y1="277.000" x2="55.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="55.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">0</text>
+<line x1="56.000" y1="277.000" x2="56.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="57.000" y1="277.000" x2="57.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="58.000" y1="277.000" x2="58.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="59.000" y1="277.000" x2="59.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="60.000" y1="277.000" x2="60.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="61.000" y1="277.000" x2="61.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="62.000" y1="277.000" x2="62.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="63.000" y1="277.000" x2="63.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="64.000" y1="277.000" x2="64.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="65.000" y1="277.000" x2="65.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="65.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">10</text>
+<line x1="66.000" y1="277.000" x2="66.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="67.000" y1="277.000" x2="67.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="68.000" y1="277.000" x2="68.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="69.000" y1="277.000" x2="69.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="70.000" y1="277.000" x2="70.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="71.000" y1="277.000" x2="71.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="72.000" y1="277.000" x2="72.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="73.000" y1="277.000" x2="73.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="74.000" y1="277.000" x2="74.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="75.000" y1="277.000" x2="75.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="75.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">20</text>
+<line x1="76.000" y1="277.000" x2="76.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="77.000" y1="277.000" x2="77.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="78.000" y1="277.000" x2="78.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="79.000" y1="277.000" x2="79.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="80.000" y1="277.000" x2="80.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="81.000" y1="277.000" x2="81.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="82.000" y1="277.000" x2="82.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="83.000" y1="277.000" x2="83.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="84.000" y1="277.000" x2="84.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="85.000" y1="277.000" x2="85.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="85.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">30</text>
+<line x1="86.000" y1="277.000" x2="86.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="87.000" y1="277.000" x2="87.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="88.000" y1="277.000" x2="88.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="89.000" y1="277.000" x2="89.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="90.000" y1="277.000" x2="90.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="91.000" y1="277.000" x2="91.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="92.000" y1="277.000" x2="92.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="93.000" y1="277.000" x2="93.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="94.000" y1="277.000" x2="94.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="95.000" y1="277.000" x2="95.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="95.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">40</text>
+<line x1="96.000" y1="277.000" x2="96.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="97.000" y1="277.000" x2="97.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="98.000" y1="277.000" x2="98.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="99.000" y1="277.000" x2="99.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="100.000" y1="277.000" x2="100.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="101.000" y1="277.000" x2="101.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="102.000" y1="277.000" x2="102.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="103.000" y1="277.000" x2="103.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="104.000" y1="277.000" x2="104.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="105.000" y1="277.000" x2="105.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="105.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">50</text>
+<line x1="106.000" y1="277.000" x2="106.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="107.000" y1="277.000" x2="107.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="108.000" y1="277.000" x2="108.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="109.000" y1="277.000" x2="109.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="110.000" y1="277.000" x2="110.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="111.000" y1="277.000" x2="111.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="112.000" y1="277.000" x2="112.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="113.000" y1="277.000" x2="113.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="114.000" y1="277.000" x2="114.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="115.000" y1="277.000" x2="115.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="115.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">60</text>
+<line x1="116.000" y1="277.000" x2="116.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="117.000" y1="277.000" x2="117.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="118.000" y1="277.000" x2="118.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="119.000" y1="277.000" x2="119.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="120.000" y1="277.000" x2="120.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="121.000" y1="277.000" x2="121.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="122.000" y1="277.000" x2="122.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="123.000" y1="277.000" x2="123.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="124.000" y1="277.000" x2="124.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="125.000" y1="277.000" x2="125.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="125.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">70</text>
+<line x1="126.000" y1="277.000" x2="126.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="127.000" y1="277.000" x2="127.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="128.000" y1="277.000" x2="128.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="129.000" y1="277.000" x2="129.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="130.000" y1="277.000" x2="130.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="131.000" y1="277.000" x2="131.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="132.000" y1="277.000" x2="132.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="133.000" y1="277.000" x2="133.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="134.000" y1="277.000" x2="134.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="135.000" y1="277.000" x2="135.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="135.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">80</text>
+<line x1="136.000" y1="277.000" x2="136.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="137.000" y1="277.000" x2="137.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="138.000" y1="277.000" x2="138.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="139.000" y1="277.000" x2="139.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="140.000" y1="277.000" x2="140.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="141.000" y1="277.000" x2="141.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="142.000" y1="277.000" x2="142.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="143.000" y1="277.000" x2="143.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="144.000" y1="277.000" x2="144.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="145.000" y1="277.000" x2="145.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="145.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">90</text>
+<line x1="146.000" y1="277.000" x2="146.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="147.000" y1="277.000" x2="147.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="148.000" y1="277.000" x2="148.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="149.000" y1="277.000" x2="149.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="150.000" y1="277.000" x2="150.000" y2="280.000" stroke="#000" stroke-width="0.12"/>
+<line x1="151.000" y1="277.000" x2="151.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="152.000" y1="277.000" x2="152.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="153.000" y1="277.000" x2="153.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="154.000" y1="277.000" x2="154.000" y2="278.800" stroke="#000" stroke-width="0.12"/>
+<line x1="155.000" y1="277.000" x2="155.000" y2="281.000" stroke="#000" stroke-width="0.12"/>
+<text x="155.00" y="284.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#000">100</text>
+<text x="55.00" y="273.50" style="font-family:Arial,Helvetica,sans-serif;font-size:2.6px;font-weight:normal" text-anchor="start" fill="#000">SCALE CHECK: this bar must measure 100.0 mm (tolerance +/-0.5 mm). If not, do not use this print.</text>
+<text x="105.00" y="292.00" style="font-family:Arial,Helvetica,sans-serif;font-size:2.4px;font-weight:normal" text-anchor="middle" fill="#444">Cut along dashed lines. Alignment ticks point at the dot centre. Diameter 60.0 mm nominal - measure and record.</text>
+</svg>

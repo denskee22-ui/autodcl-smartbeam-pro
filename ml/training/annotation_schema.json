@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autodcl.example/smartbeam/ml/annotation_schema/0.1.0",
+  "title": "SmartBeam ML sample annotation (one rectified screen capture)",
+  "description": "One labelled sample. Coordinates are screen-frame millimetres (shared/measurement-spec/coordinate-system.md: X right as seen from the driver's seat, Y up, Y=0 at the screen floor reference). Draft schema, unvalidated. Real samples MUST carry reference-instrument ground truth, consent and group IDs; synthetic samples MUST say provenance 'synthetic'.",
+  "type": "object",
+  "required": ["schema_version", "sample_id", "provenance", "images", "rectification", "station", "lamp_reference_mm", "beam_type", "traffic_side", "cutoff_polyline_mm", "elbow_mm", "hotspot_mm", "flags", "ground_truth", "groups", "annotation"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "sample_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+    "provenance": {"enum": ["synthetic", "real"], "description": "synthetic = generated (synth_dataset.py); real = captured by the SmartBeam capture app on a physical station."},
+    "provenance_note": {"type": "string"},
+    "images": {
+      "type": "object",
+      "required": ["rectified", "rectified_encoding", "raw_frame", "mask"],
+      "properties": {
+        "rectified": {"type": "string", "description": "Path (relative to the dataset root) of the rectified screen image (PNG)."},
+        "rectified_encoding": {"enum": ["linear_uint16", "linear_uint8", "srgb_uint8"], "description": "linear_* = scene-linear relative signal (1.0 == clip); srgb = display-encoded (flag NONLINEAR)."},
+        "raw_frame": {"type": ["string", "null"], "description": "Path of the unrectified camera frame (DNG/PNG/HEIC as captured). Required for real samples."},
+        "ambient_frame": {"type": ["string", "null"], "description": "Optional headlamps-off frame for ambient subtraction."},
+        "mask": {"type": ["string", "null"], "description": "8-bit PNG: 0 below cut-off, 1 above, 255 ignore. Derivable from cutoff_polyline_mm."},
+        "mask_encoding": {"type": "string"}
+      }
+    },
+    "rectification": {
+      "type": "object",
+      "description": "Screen layout and rectified-grid metadata (field names as ScreenLayout JSON, camelCase).",
+      "required": ["windowXMinMm", "windowXMaxMm", "windowYMinMm", "windowYMaxMm", "mmPerPixel", "widthPx", "heightPx"],
+      "properties": {
+        "windowXMinMm": {"type": "number"},
+        "windowXMaxMm": {"type": "number"},
+        "windowYMinMm": {"type": "number"},
+        "windowYMaxMm": {"type": "number"},
+        "mmPerPixel": {"type": "number", "exclusiveMinimum": 0},
+        "widthPx": {"type": "integer", "minimum": 1},
+        "heightPx": {"type": "integer", "minimum": 1},
+        "layoutName": {"type": "string"},
+        "markers": {
+          "type": "array",
+          "items": {"type": "object", "required": ["id", "xMm", "yMm", "diameterMm"],
+                    "properties": {"id": {"type": "integer"}, "xMm": {"type": "number"}, "yMm": {"type": "number"}, "diameterMm": {"type": "number"}}}
+        },
+        "homographyRmsMm": {"type": ["number", "null"], "minimum": 0, "description": "Fiducial reprojection RMS of the station calibration used to rectify this frame."},
+        "calibrationId": {"type": ["string", "null"], "description": "ID of the StationCalibration record (desktop DB)."},
+        "intrinsicsRef": {"type": ["string", "null"], "description": "deviceId / file of the intrinsic calibration (scripts/calibrate_intrinsics.py output)."},
+        "note": {"type": "string"}
+      }
+    },
+    "station": {
+      "type": "object",
+      "required": ["headlamp_to_screen_mm", "floor_offset_mm"],
+      "properties": {
+        "headlamp_to_screen_mm": {"type": "number", "exclusiveMinimum": 0, "description": "D: headlamp reference centre to screen plane along the vehicle axis. NEVER the camera distance."},
+        "headlamp_to_screen_unc_mm": {"type": ["number", "null"]},
+        "floor_offset_mm": {"type": "number"},
+        "camera_to_screen_mm": {"type": ["number", "null"]}
+      }
+    },
+    "lamp_reference_mm": {
+      "type": "object",
+      "required": ["x", "y", "side"],
+      "properties": {"x": {"type": "number"}, "y": {"type": "number", "description": "lamp centre height + floor offset"}, "side": {"enum": ["left", "right"]}}
+    },
+    "beam_type": {"enum": ["low", "high", "none"]},
+    "traffic_side": {"enum": ["RHT", "LHT", null], "description": "Traffic side the low-beam pattern is designed for (RHT: kick-up to the right). null for high beam / no beam / symmetric pattern."},
+    "pattern_kind": {"enum": ["asymmetric_ece", "flat_top", "us_vol", "us_vor", "high_beam", "unknown", null]},
+    "cutoff_polyline_mm": {
+      "type": ["array", "null"],
+      "description": "Cut-off line as [[x_mm, y_mm], ...] ordered by x, covering the labelled extent. null if no cut-off.",
+      "items": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+      "minItems": 2
+    },
+    "elbow_mm": {"type": ["array", "null"], "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "hotspot_mm": {"type": ["array", "null"], "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "hotspot_note": {"type": "string"},
+    "flags": {
+      "type": "object",
+      "required": ["saturated", "no_beam", "invalid_frame", "irregular_shape", "excess_scatter"],
+      "properties": {
+        "saturated": {"type": "boolean"},
+        "no_beam": {"type": "boolean"},
+        "invalid_frame": {"type": "boolean", "description": "Frame must not be used for measurement (any blocking reason)."},
+        "irregular_shape": {"type": "boolean", "description": "Damaged / misassembled / wrong-bulb pattern, missing LED segments, double cut-off."},
+        "excess_scatter": {"type": "boolean", "description": "Visible stray light above the cut-off (dirty/crazed lens, condensation)."},
+        "high_ambient": {"type": "boolean"},
+        "elbow_outside_window": {"type": "boolean"},
+        "motion_blur": {"type": "boolean"},
+        "pwm_banding": {"type": "boolean"}
+      },
+      "additionalProperties": {"type": "boolean"}
+    },
+    "flag_rules": {"type": "object", "description": "How automatically derived flags were set (synthetic)."},
+    "ground_truth": {
+      "type": "object",
+      "required": ["source", "inclination_pct"],
+      "properties": {
+        "source": {"enum": ["simulation", "reference_instrument"]},
+        "inclination_pct": {"type": ["number", "null"], "description": "100*dy/D, negative = down (UN R48 notation)."},
+        "horizontal_deg": {"type": ["number", "null"], "description": "+ = right, driver's view."},
+        "instrument_id": {"type": ["string", "null"], "description": "Serial / asset number of the reference aimer."},
+        "instrument_model": {"type": ["string", "null"]},
+        "calibration_certificate": {"type": ["string", "null"], "description": "Certificate number of the reference aimer's calibration."},
+        "certificate_valid_until": {"type": ["string", "null"], "format": "date"},
+        "measured_at": {"type": ["string", "null"], "format": "date-time"},
+        "operator_id": {"type": ["string", "null"]},
+        "repeat_readings_pct": {"type": "array", "items": {"type": "number"}, "description": "Individual reference readings (>= 3 recommended)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"source": {"const": "reference_instrument"}}},
+         "then": {"required": ["instrument_id", "instrument_model", "calibration_certificate", "certificate_valid_until", "measured_at"],
+                  "properties": {"instrument_id": {"type": "string", "minLength": 1}, "calibration_certificate": {"type": "string", "minLength": 1},
+                                 "instrument_model": {"type": "string", "minLength": 1}, "certificate_valid_until": {"type": "string"}, "measured_at": {"type": "string"}}}}
+      ]
+    },
+    "groups": {
+      "type": "object",
+      "description": "Grouping keys for leakage-free splitting (split.py). Pseudonymous IDs only - never VIN or plate.",
+      "required": ["vehicle_id", "lamp_assembly_id", "workshop_id"],
+      "properties": {
+        "vehicle_id": {"type": "string", "minLength": 1},
+        "lamp_assembly_id": {"type": "string", "minLength": 1},
+        "workshop_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "vehicle_meta": {
+      "type": ["object", "null"],
+      "properties": {
+        "make_model_class": {"type": "string"},
+        "lamp_technology": {"enum": ["halogen_reflector", "halogen_projector", "xenon_projector", "led_reflector", "led_projector", "matrix_adb", "other", "unknown"]},
+        "model_year": {"type": ["integer", "null"]}
+      }
+    },
+    "capture": {
+      "type": ["object", "null"],
+      "properties": {
+        "device_id": {"type": "string"},
+        "device_model": {"type": "string"},
+        "app_version": {"type": "string"},
+        "captured_at": {"type": "string", "format": "date-time"},
+        "exposure_duration_s": {"type": "number"},
+        "iso": {"type": "number"},
+        "exposure_locked": {"type": "boolean"},
+        "focus_locked": {"type": "boolean"},
+        "lens_position": {"type": ["number", "null"]},
+        "pose": {"type": "object"},
+        "quality_codes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "required": ["annotator_id", "annotated_at", "tool"],
+      "properties": {
+        "annotator_id": {"type": "string"},
+        "annotated_at": {"type": "string"},
+        "tool": {"type": "string"},
+        "reviewed_by": {"type": ["string", "null"]},
+        "history": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "consent": {
+      "type": ["object", "null"],
+      "properties": {
+        "consent_record_id": {"type": "string"},
+        "workshop_agreement_id": {"type": "string"},
+        "vehicle_owner_consent": {"type": "boolean"},
+        "retention_until": {"type": "string", "format": "date"},
+        "pii_removed": {"type": "boolean", "description": "plates/faces/VIN removed or never captured"}
+      }
+    },
+    "synthetic_parameters": {"type": ["object", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"provenance": {"const": "real"}}},
+      "then": {
+        "properties": {
+          "ground_truth": {"properties": {"source": {"const": "reference_instrument"}}},
+          "images": {"properties": {"raw_frame": {"type": "string", "minLength": 1}}},
+          "consent": {"type": "object", "required": ["consent_record_id", "workshop_agreement_id", "vehicle_owner_consent", "pii_removed"],
+                      "properties": {"vehicle_owner_consent": {"const": true}, "pii_removed": {"const": true}}},
+          "capture": {"type": "object", "required": ["device_id", "app_version", "captured_at"]}
+        },
+        "required": ["consent", "capture"]
+      }
+    },
+    {
+      "if": {"properties": {"provenance": {"const": "synthetic"}}},
+      "then": {"properties": {"ground_truth": {"properties": {"source": {"const": "simulation"}}}}}
+    },
+    {
+      "if": {"properties": {"beam_type": {"const": "low"}}},
+      "then": {"properties": {"cutoff_polyline_mm": {"type": "array"}}}
+    }
+  ]
+}

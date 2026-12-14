@@ -1,0 +1,16 @@
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+*.suo
+TestResults/
+__pycache__/
+*.pyc
+ml/data/
+ml/runs/
+*.mlpackage
+apps/ios/*.xcodeproj
+apps/ios/DerivedData/
+apps/ios/SmartBeamKit/.build/
+.DS_Store

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AutoDCL-SmartBeam-Pro</AssemblyName>
+    <RootNamespace>SmartBeam.App</RootNamespace>
+    <ApplicationIcon>Assets\smartbeam.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Title>AutoDCL SmartBeam Pro</Title>
+    <Description>Headlamp aiming and beam analysis — preliminary diagnostic tool</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SmartBeam.Core\SmartBeam.Core.csproj" />
+    <ProjectReference Include="..\SmartBeam.Simulation\SmartBeam.Simulation.csproj" />
+    <ProjectReference Include="..\SmartBeam.Protocol\SmartBeam.Protocol.csproj" />
+    <ProjectReference Include="..\SmartBeam.Link\SmartBeam.Link.csproj" />
+    <ProjectReference Include="..\SmartBeam.Data\SmartBeam.Data.csproj" />
+    <ProjectReference Include="..\SmartBeam.Reporting\SmartBeam.Reporting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\smartbeam.ico" />
+  </ItemGroup>
+</Project>

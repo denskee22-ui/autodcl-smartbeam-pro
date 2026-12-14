@@ -1,0 +1,750 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:SmartBeam.App.ViewModels">
+
+    <!-- Reusable: reading row with provenance tag -->
+    <DataTemplate x:Key="ReadingRow" DataType="{x:Type vm:Reading}">
+        <Grid Margin="0,3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Label}" Foreground="{StaticResource TextMuted}" FontSize="12" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource NumFont}" FontSize="13" Margin="8,0" VerticalAlignment="Center"/>
+            <Border Grid.Column="2" Style="{StaticResource Tag}" BorderBrush="{Binding Kind, Converter={StaticResource KindBrush}}">
+                <TextBlock Text="{Binding Kind}" FontSize="9" Foreground="{Binding Kind, Converter={StaticResource KindBrush}}"/>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding Tiles}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Height="110">
+                                <DockPanel>
+                                    <Rectangle DockPanel.Dock="Left" Width="4" Fill="{Binding Status, Converter={StaticResource StatusBrush}}" Margin="0,0,12,0" RadiusX="2" RadiusY="2"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Label}"/>
+                                        <TextBlock Text="{Binding Value}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Quick actions" Style="{StaticResource H2}"/>
+                        <WrapPanel>
+                            <Button Content="Connect device" Command="{Binding GoCommand}" CommandParameter="Connect device"/>
+                            <Button Content="Vehicles" Command="{Binding GoCommand}" CommandParameter="Vehicles"/>
+                            <Button Content="New inspection" Style="{StaticResource Primary}" Command="{Binding GoCommand}" CommandParameter="New inspection"/>
+                            <Button Content="Calibration wizard" Command="{Binding GoCommand}" CommandParameter="Calibration wizard"/>
+                            <Button Content="Live beam aiming" Command="{Binding GoCommand}" CommandParameter="Live beam aiming"/>
+                            <Button Content="Run simulated demo" Command="{Binding Shell.StartDemoCommand}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Recent inspections" Style="{StaticResource H2}"/>
+                        <DataGrid ItemsSource="{Binding Recent}" Height="300">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="140"/>
+                                <DataGridTextColumn Header="Vehicle" Binding="{Binding Vehicle}" Width="*"/>
+                                <DataGridTextColumn Header="VIN" Binding="{Binding Vin}" Width="170"/>
+                                <DataGridTextColumn Header="Target" Binding="{Binding Rule}" Width="*"/>
+                                <DataGridTextColumn Header="Meas." Binding="{Binding Count}" Width="60"/>
+                                <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="90"/>
+                                <DataGridTextColumn Header="Last outcome" Binding="{Binding Outcome}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Event log" Style="{StaticResource H2}"/>
+                        <ItemsControl ItemsSource="{Binding Shell.LogLines}" MaxHeight="160">
+                            <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" FontFamily="{StaticResource NumFont}" FontSize="11" Foreground="{StaticResource TextMuted}"/></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- ===================== CONNECT ===================== -->
+    <DataTemplate DataType="{x:Type vm:ConnectViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Measurement source" Style="{StaticResource H2}"/>
+                        <WrapPanel>
+                            <Button Content="iPhone (local Wi-Fi)" Style="{StaticResource Primary}" Command="{Binding UseDeviceCommand}"/>
+                            <Button Content="Simulator" Command="{Binding UseSimulatorCommand}"/>
+                            <Button Content="Disconnect" Command="{Binding DisconnectCommand}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" Margin="4,10" FontSize="14"/>
+                        <TextBlock Text="{Binding TelemetryText}" FontFamily="{StaticResource NumFont}" FontSize="12" Margin="4,0" TextWrapping="Wrap"/>
+                        <CheckBox Content="Simulate connection interruption" IsChecked="{Binding SimInterrupt}" Margin="4,12,4,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Security" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Muted}" Text="The link uses TLS with this workstation's self-signed certificate. The iPhone pins the certificate fingerprint from the QR code. The one-time pairing code expires after 5 minutes; afterwards the iPhone authenticates with its own device secret (challenge–response) and every message is signed (HMAC-SHA256) with strictly increasing sequence numbers. No cloud service is used."/>
+                        <TextBlock Text="Certificate SHA-256" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Fingerprint, Mode=OneWay}" IsReadOnly="True" FontFamily="{StaticResource NumFont}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Pair an iPhone" Style="{StaticResource H2}"/>
+                    <TextBlock Text="Workstation address on the workshop network" Style="{StaticResource Label}"/>
+                    <ComboBox ItemsSource="{Binding Hosts}" SelectedItem="{Binding SelectedHost}" IsEditable="True" Text="{Binding SelectedHost}" Width="260" HorizontalAlignment="Left"/>
+                    <Button Content="Generate pairing QR code" Style="{StaticResource Primary}" Command="{Binding GeneratePairingCommand}" HorizontalAlignment="Left" Margin="0,10"/>
+                    <Border Background="#FFEDF1F5" Padding="10" HorizontalAlignment="Left" Visibility="{Binding QrImage, Converter={StaticResource NullToVis}}">
+                        <Image Source="{Binding QrImage}" Width="300" Height="300" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    </Border>
+                    <TextBlock Text="{Binding ManualText}" FontFamily="{StaticResource NumFont}" FontSize="12" TextWrapping="Wrap" Margin="0,10"/>
+                    <TextBlock Style="{StaticResource Muted}" Text="In the SmartBeam iPhone app: Connect → Scan pairing code, or choose Manual entry and type the host, port, code and fingerprint. Both devices must be on the same local network. Windows may ask to allow the app through the firewall (private networks only)."/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== VEHICLES ===================== -->
+    <DataTemplate DataType="{x:Type vm:VehiclesViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="520"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="+ New vehicle" Command="{Binding NewCommand}"/>
+                        <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search VIN, registration, make or model"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Vehicles}" SelectedItem="{Binding Selected}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Make" Binding="{Binding Manufacturer}" Width="*"/>
+                            <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="*"/>
+                            <DataGridTextColumn Header="Year" Binding="{Binding ModelYear}" Width="60"/>
+                            <DataGridTextColumn Header="Reg." Binding="{Binding Plate}" Width="90"/>
+                            <DataGridTextColumn Header="VIN" Binding="{Binding Vin}" Width="170"/>
+                            <DataGridTextColumn Header="Headlamps" Binding="{Binding HeadlampTechnology}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Vehicle profile" Style="{StaticResource H2}"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Manufacturer" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.Manufacturer}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Model" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.Model}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Model year" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.ModelYear, TargetNullValue=''}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Registration" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.Plate}"/></StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="VIN" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.Vin}" CharacterCasing="Upper" MaxLength="17"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Headlamp technology" Style="{StaticResource Label}"/><ComboBox ItemsSource="{Binding Technologies}" SelectedItem="{Binding Edit.HeadlampTechnology}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Traffic orientation of beam" Style="{StaticResource Label}"/><ComboBox ItemsSource="{Binding TrafficSides}" SelectedItem="{Binding Edit.TrafficSide}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Left lamp centre height (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.LeftLampHeightMm}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Right lamp centre height (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.RightLampHeightMm}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Left lamp lateral offset (mm, − = left)" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.LeftLampLateralMm}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Right lamp lateral offset (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding Edit.RightLampLateralMm}"/></StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="Manufacturer-defined / marked target inclination (%, negative = down) – optional" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding TargetText}"/>
+                        <TextBlock Text="Source of the target (required if a target is entered: OEM service doc ref., lamp marking, …)" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Edit.TargetSource}"/>
+                        <CheckBox Content="Requires manufacturer diagnostic / aiming mode (AFS, matrix, digital)" IsChecked="{Binding Edit.RequiresDiagnosticAimingMode}"/>
+                        <TextBlock Text="Special aiming notes" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding Edit.SpecialAimingNotes}" AcceptsReturn="True" Height="60" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                        <TextBlock Text="Customer" Style="{StaticResource Label}"/>
+                        <ComboBox ItemsSource="{Binding Customers}" SelectedItem="{Binding EditCustomer}" DisplayMemberPath="Name"/>
+                        <TextBlock Text="…or new customer name" Style="{StaticResource Label}"/>
+                        <TextBox Text="{Binding NewCustomerName}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,8" Text="OEM specifications are never pre-filled. Enter a target only with a verifiable source."/>
+                        <WrapPanel>
+                            <Button Content="Save" Style="{StaticResource Primary}" Command="{Binding SaveCommand}"/>
+                            <Button Content="Start inspection ›" Command="{Binding StartInspectionCommand}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Message}" Foreground="{StaticResource Warn}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== NEW INSPECTION ===================== -->
+    <DataTemplate DataType="{x:Type vm:NewInspectionViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="1  Vehicle" Style="{StaticResource H2}"/>
+                            <ComboBox ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}" DisplayMemberPath="Display"/>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,6" Text="{Binding SelectedVehicle.SpecialAimingNotes}"/>
+                            <CheckBox Content="Manufacturer-defined aiming / basic-setting mode is ACTIVE (required for AFS, matrix and digital headlamps)"
+                                      IsChecked="{Binding AimingModeConfirmed}" Visibility="{Binding NeedsAimingMode, Converter={StaticResource BoolToVis}}" Foreground="{StaticResource Warn}"/>
+                            <CheckBox Content="Vehicle prepared per manufacturer procedure (load, tyre pressures, levelling control setting, fuel)" IsChecked="{Binding VehiclePrepared}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="2  Beam and target" Style="{StaticResource H2}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="Low (dipped) beam" IsChecked="{Binding HighBeam, Converter={StaticResource InvBoolFlip}, FallbackValue=True}" GroupName="beam" x:Name="lowRb"/>
+                                <RadioButton Content="High (main) beam" IsChecked="{Binding HighBeam}" GroupName="beam"/>
+                            </StackPanel>
+                            <ComboBox ItemsSource="{Binding Rules}" SelectedItem="{Binding SelectedRule}" DisplayMemberPath="Label" Margin="0,6"/>
+                            <TextBlock Style="{StaticResource Muted}" Text="{Binding SelectedRule.Rule.Notes}"/>
+                            <StackPanel Visibility="{Binding SelectedRule.IsTechnician, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                <UniformGrid Columns="2">
+                                    <StackPanel Margin="0,0,6,0"><TextBlock Text="Lower limit (%; −2.0 = 2 % down)" Style="{StaticResource Label}"/><TextBox Text="{Binding TechLower}"/></StackPanel>
+                                    <StackPanel><TextBlock Text="Upper limit (%)" Style="{StaticResource Label}"/><TextBox Text="{Binding TechUpper}"/></StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="Source reference (mandatory)" Style="{StaticResource Label}"/><TextBox Text="{Binding TechSource}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="3  Station geometry (measured by technician)" Style="{StaticResource H2}"/>
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,6,0"><TextBlock Text="HEADLAMP-to-screen distance (m)" Style="{StaticResource Label}"/><TextBox Text="{Binding DistanceM}"/></StackPanel>
+                                <StackPanel><TextBlock Text="…standard uncertainty (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding DistanceUncMm}"/></StackPanel>
+                                <StackPanel Margin="0,0,6,0"><TextBlock Text="Camera-to-screen distance (m)" Style="{StaticResource Label}"/><TextBox Text="{Binding CameraDistanceM}"/></StackPanel>
+                                <StackPanel/>
+                                <StackPanel Margin="0,0,6,0"><TextBlock Text="Floor offset at screen (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding FloorOffsetMm}"/></StackPanel>
+                                <StackPanel><TextBlock Text="…standard uncertainty (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding FloorUncMm}"/></StackPanel>
+                            </UniformGrid>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,6" Text="Angles are computed from the headlamp-to-screen distance. The camera distance is only used to estimate the effect of mount movement."/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="4  Technician" Style="{StaticResource H2}"/>
+                            <TextBox Text="{Binding Technician}"/>
+                            <TextBlock Text="Notes" Style="{StaticResource Label}"/>
+                            <TextBox Text="{Binding Notes}" AcceptsReturn="True" Height="70" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                            <Button Content="Start inspection ›" Style="{StaticResource Primary}" Command="{Binding StartCommand}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                            <TextBlock Text="{Binding Message}" Foreground="{StaticResource Warn}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- ===================== CALIBRATION ===================== -->
+    <DataTemplate DataType="{x:Type vm:CalibrationViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="460"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Steps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="4,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding No}" FontFamily="{StaticResource NumFont}" FontSize="18" Foreground="{StaticResource Cyan}"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding How}" Style="{StaticResource Muted}"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <Ellipse Grid.Column="2" Width="14" Height="14" VerticalAlignment="Top" Margin="0,4,0,0" Fill="{Binding Status, Converter={StaticResource StatusBrush}}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Station &amp; vehicle entries" Style="{StaticResource H2}"/>
+                        <TextBlock Text="Station name" Style="{StaticResource Label}"/><TextBox Text="{Binding StationName}"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Headlamp→screen (m)" Style="{StaticResource Label}"/><TextBox Text="{Binding DistanceM}"/></StackPanel>
+                            <StackPanel><TextBlock Text="u (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding DistanceUncMm}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Camera→screen (m)" Style="{StaticResource Label}"/><TextBox Text="{Binding CameraDistanceM}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Lamp centre u (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding LampUncMm}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Floor offset (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding FloorOffsetMm}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Floor u (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding FloorUncMm}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Left lamp height (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding LeftHeight}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Right lamp height (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding RightHeight}"/></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Left lamp lateral (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding LeftLateral}"/></StackPanel>
+                            <StackPanel><TextBlock Text="Right lamp lateral (mm)" Style="{StaticResource Label}"/><TextBox Text="{Binding RightLateral}"/></StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="Vehicle-axis alignment method" Style="{StaticResource Label}"/><TextBox Text="{Binding AlignMethod}"/>
+                        <CheckBox Content="Clamp seated, knobs locked, camera/LiDAR unobstructed (step 5)" IsChecked="{Binding ConfirmMount}"/>
+                        <CheckBox Content="Vehicle centre line aligned with screen X = 0 (step 6)" IsChecked="{Binding ConfirmAxis}"/>
+                        <CheckBox Content="Screen perpendicular to vehicle axis (step 8)" IsChecked="{Binding ConfirmScreen}"/>
+                        <TextBlock Text="{Binding LidarHint}" Style="{StaticResource Muted}" Margin="0,4"/>
+                        <Button Content="Apply entries (5, 6, 7, 9, 10)" Command="{Binding ApplyEntriesCommand}" HorizontalAlignment="Left"/>
+                        <TextBlock Text="Measurements" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                        <WrapPanel IsEnabled="{Binding Busy, Converter={StaticResource NotBool}}">
+                            <Button Content="1  Hardware check" Command="{Binding CheckHardwareCommand}"/>
+                            <Button Content="4  Zero mount" Command="{Binding ZeroMountCommand}"/>
+                            <Button Content="2,3,8,11,12  Capture markers" Command="{Binding CaptureReferenceCommand}"/>
+                            <Button Content="13  Ambient baseline" Command="{Binding CaptureAmbientCommand}"/>
+                            <Button Content="14  Repeatability" Command="{Binding RunRepeatabilityCommand}"/>
+                        </WrapPanel>
+                        <Button Content="Save &amp; activate calibration" Style="{StaticResource Primary}" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" HorizontalAlignment="Left" Margin="4,12"/>
+                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="{StaticResource Warn}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== LIVE AIMING ===================== -->
+    <DataTemplate DataType="{x:Type vm:LiveAimingViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="400"/></Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="3*"/><RowDefinition Height="2*"/></Grid.RowDefinitions>
+                <Border Style="{StaticResource Card}" Padding="8">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top">
+                            <Border DockPanel.Dock="Right" Style="{StaticResource Tag}" BorderBrush="{StaticResource SimAmber}"><TextBlock Text="{Binding OriginBadge}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource SimAmber}"/></Border>
+                            <TextBlock Text="Rectified screen · relative signal heat map · cut-off overlay" Style="{StaticResource H2}"/>
+                        </DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Muted}" FontSize="11"
+                                   Text="Cyan: detected cut-off (points + fitted segments). Green band: selected target. White dashed: lamp reference axes (H-H, V-V). Red ×: relative hot-spot. Colours are relative camera signal, not photometric units."/>
+                        <Viewbox Stretch="Uniform">
+                            <Grid Width="{Binding RectWidth}" Height="{Binding RectHeight}">
+                                <Image Source="{Binding HeatmapImage}" Stretch="Fill"/>
+                                <Canvas>
+                                    <Rectangle Canvas.Top="{Binding TargetTop}" Width="{Binding RectWidth}" Height="{Binding TargetHeight}" Fill="#2235D07F" Stroke="#FF35D07F" StrokeThickness="0.8" StrokeDashArray="4 3"/>
+                                    <Line X1="0" X2="{Binding RectWidth}" Y1="{Binding TargetCentreY}" Y2="{Binding TargetCentreY}" Stroke="#9935D07F" StrokeThickness="0.6"/>
+                                    <Line X1="0" X2="{Binding RectWidth}" Y1="{Binding RefY}" Y2="{Binding RefY}" Stroke="#CCFFFFFF" StrokeThickness="0.6" StrokeDashArray="3 3"/>
+                                    <Line X1="{Binding RefX}" X2="{Binding RefX}" Y1="0" Y2="{Binding RectHeight}" Stroke="#CCFFFFFF" StrokeThickness="0.6" StrokeDashArray="3 3"/>
+                                    <Polyline Points="{Binding CutoffPoints}" Stroke="#8819D3F2" StrokeThickness="0.8"/>
+                                    <Polyline Points="{Binding CutoffLine}" Stroke="{StaticResource Cyan}" StrokeThickness="2"/>
+                                    <Path Stroke="#FFFF4D4F" StrokeThickness="1.5" Data="M -5,-5 L 5,5 M -5,5 L 5,-5">
+                                        <Path.RenderTransform><TranslateTransform X="{Binding HotX}" Y="{Binding HotY}"/></Path.RenderTransform>
+                                    </Path>
+                                </Canvas>
+                            </Grid>
+                        </Viewbox>
+                    </DockPanel>
+                </Border>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Camera feed (measurement frames)" Style="{StaticResource H2}"/>
+                            <Image Source="{Binding CameraImage}" Stretch="Uniform"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Technician guidance" Style="{StaticResource H2}"/>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding Guidance}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="0,4">
+                                                <Rectangle DockPanel.Dock="Left" Width="4" Fill="{Binding Status, Converter={StaticResource StatusBrush}}" Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="14"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding LampText}" Style="{StaticResource Muted}"/>
+                            <TextBlock Text="Vertical aim" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{Binding BigVertical}" Style="{StaticResource BigNumber}"/>
+                            <TextBlock Text="{Binding BigVerticalU}" FontFamily="{StaticResource NumFont}" Foreground="{StaticResource TextMuted}"/>
+                            <TextBlock Text="Horizontal (elbow / hot-spot)" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{Binding BigHorizontal}" FontFamily="{StaticResource NumFont}" FontSize="20" FontWeight="Bold"/>
+                            <Border Margin="0,12,0,4" Padding="10" CornerRadius="5" Background="#22000000" BorderThickness="2" BorderBrush="{Binding OutcomeStatus, Converter={StaticResource StatusBrush}}">
+                                <TextBlock Text="{Binding OutcomeText}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{Binding OutcomeStatus, Converter={StaticResource StatusBrush}}"/>
+                            </Border>
+                            <TextBlock Text="Correction to target centre (← lower beam · raise beam →)" Style="{StaticResource Label}"/>
+                            <Grid Height="16">
+                                <Border Background="#22000000" CornerRadius="3"/>
+                                <Rectangle Width="2" Fill="{StaticResource Ok}" HorizontalAlignment="Center"/>
+                                <Slider Minimum="-1" Maximum="1" Value="{Binding CorrectionBar, Mode=OneWay}" IsEnabled="False" Margin="0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="Left lamp" IsChecked="{Binding LeftLamp}" GroupName="lamp"/>
+                                <RadioButton Content="Right lamp" IsChecked="{Binding LeftLamp, Converter={StaticResource InvBoolFlip}}" GroupName="lamp"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="Low beam" IsChecked="{Binding HighBeam, Converter={StaticResource InvBoolFlip}}" GroupName="lbeam"/>
+                                <RadioButton Content="High beam" IsChecked="{Binding HighBeam}" GroupName="lbeam"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Phase:" VerticalAlignment="Center" Foreground="{StaticResource TextMuted}"/>
+                                <Button Content="Before" Command="{Binding SetPhaseCommand}" CommandParameter="Before" MinWidth="70"/>
+                                <Button Content="After" Command="{Binding SetPhaseCommand}" CommandParameter="After" MinWidth="70"/>
+                                <TextBlock Text="{Binding Phase}" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource Cyan}" Margin="6,0"/>
+                            </StackPanel>
+                            <WrapPanel>
+                                <Button Content="● Capture measurement" Style="{StaticResource Primary}" Command="{Binding CaptureCommand}"/>
+                                <Button Content="Re-capture ambient" Command="{Binding RecaptureAmbientCommand}"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="{StaticResource Warn}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Readings" Style="{StaticResource H2}"/>
+                            <ItemsControl ItemsSource="{Binding Readings}" ItemTemplate="{StaticResource ReadingRow}"/>
+                            <TextBlock Text="Sensor health · connection · calibration" Style="{StaticResource H2}" Margin="0,12,0,6"/>
+                            <ItemsControl ItemsSource="{Binding Health}" ItemTemplate="{StaticResource ReadingRow}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Visibility="{Binding IsSim, Converter={StaticResource BoolToVis}}" BorderBrush="{StaticResource SimAmber}">
+                        <StackPanel>
+                            <TextBlock Text="Simulator ground truth (arrow keys adjust beam, Shift = coarse)" Style="{StaticResource H2}" Foreground="{StaticResource SimAmber}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SimVerticalPercent, StringFormat='True beam vertical: {0:0.00} %'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="-5" Maximum="2" Value="{Binding SimVerticalPercent}" SmallChange="0.05" LargeChange="0.25"/>
+                            <TextBlock Text="{Binding SimHorizontalDeg, StringFormat='True horizontal deviation: {0:0.0}°'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="-4" Maximum="4" Value="{Binding SimHorizontalDeg}"/>
+                            <TextBlock Text="{Binding SimDistanceM, StringFormat='TRUE headlamp distance: {0:0.00} m (station entry unchanged → distance-error test)'}" Style="{StaticResource Label}" TextWrapping="Wrap"/>
+                            <Slider Minimum="3" Maximum="25" Value="{Binding SimDistanceM}"/>
+                            <TextBlock Text="{Binding SimPitch, StringFormat='Device pitch: {0:0.00}°'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="-2" Maximum="2" Value="{Binding SimPitch}"/>
+                            <TextBlock Text="{Binding SimRoll, StringFormat='Device roll: {0:0.00}°'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="-2" Maximum="2" Value="{Binding SimRoll}"/>
+                            <TextBlock Text="{Binding SimSharpness, StringFormat='Cut-off blur σ: {0:0.00}°'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0.02" Maximum="0.6" Value="{Binding SimSharpness}"/>
+                            <TextBlock Text="{Binding SimAmbient, StringFormat='Ambient light: {0:0.000}'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0" Maximum="0.5" Value="{Binding SimAmbient}"/>
+                            <TextBlock Text="{Binding SimBrightness, StringFormat='Beam brightness at sensor: {0:0.00} (≥1 saturates)'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0.05" Maximum="3" Value="{Binding SimBrightness}"/>
+                            <TextBlock Text="{Binding SimNoise, StringFormat='Sensor noise: {0:0.000}'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0" Maximum="0.05" Value="{Binding SimNoise}"/>
+                            <TextBlock Text="{Binding SimFlicker, StringFormat='LED PWM beat amplitude: {0:0.00}'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0" Maximum="0.5" Value="{Binding SimFlicker}"/>
+                            <TextBlock Text="{Binding SimVibration, StringFormat='Mount vibration: {0:0.0}°/s'}" Style="{StaticResource Label}"/>
+                            <Slider Minimum="0" Maximum="3" Value="{Binding SimVibration}"/>
+                            <CheckBox Content="Left-hand-traffic beam pattern (mismatch test)" IsChecked="{Binding SimLhtPattern}"/>
+                            <CheckBox Content="Interrupt connection" IsChecked="{Binding SimLinkDown}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== ANALYSIS ===================== -->
+    <DataTemplate DataType="{x:Type vm:AnalysisViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="520"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Border Grid.ColumnSpan="2" Style="{StaticResource Card}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <RadioButton Content="Low-beam analysis" IsChecked="{Binding ShowHigh, Converter={StaticResource InvBoolFlip}}" GroupName="ab"/>
+                        <RadioButton Content="High-beam analysis" IsChecked="{Binding ShowHigh}" GroupName="ab"/>
+                    </StackPanel>
+                    <ComboBox Margin="20,0,0,0" ItemsSource="{Binding Measurements}" SelectedItem="{Binding Selected}">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock><Run Text="{Binding Time, Mode=OneWay}"/> · <Run Text="{Binding Lamp, Mode=OneWay}"/> · <Run Text="{Binding Phase, Mode=OneWay}"/> · <Run Text="{Binding Vertical, Mode=OneWay}"/> · <Run Text="{Binding Outcome, Mode=OneWay}"/></TextBlock></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding Header}" Style="{StaticResource H2}"/>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding Note}" Style="{StaticResource Muted}"/>
+                    <Image Source="{Binding Image}" Stretch="Uniform"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Results" Style="{StaticResource H2}"/>
+                        <ItemsControl ItemsSource="{Binding Details}" ItemTemplate="{StaticResource ReadingRow}"/>
+                        <TextBlock Text="Uncertainty budget (standard uncertainties, % of inclination)" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                        <DataGrid ItemsSource="{Binding Budget}" Height="260">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Contributor" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="u (%)" Binding="{Binding StdPercent, StringFormat=0.000}" Width="70"/>
+                                <DataGridTextColumn Header="Basis" Binding="{Binding Basis}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="Quality checks" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                        <ItemsControl ItemsSource="{Binding Issues}">
+                            <ItemsControl.ItemTemplate><DataTemplate><TextBlock TextWrapping="Wrap" Margin="0,2"><Run Text="{Binding Code, Mode=OneWay}" Foreground="{StaticResource Warn}"/>  <Run Text="{Binding Message, Mode=OneWay}"/></TextBlock></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== COMPARISON ===================== -->
+    <DataTemplate x:Key="CompareCellTemplate" DataType="{x:Type vm:CompareCell}">
+        <Border Style="{StaticResource Card}" Padding="8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource H2}"/>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock Text="{Binding Value}" FontFamily="{StaticResource NumFont}" FontSize="15"/>
+                    <TextBlock Text="{Binding Outcome}" Foreground="{Binding Status, Converter={StaticResource StatusBrush}}" FontWeight="SemiBold"/>
+                </StackPanel>
+                <Image Source="{Binding Image}" Stretch="Uniform" MinHeight="120"/>
+            </DockPanel>
+        </Border>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ComparisonViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="6">
+                    <RadioButton Content="Low beam" IsChecked="{Binding ShowHigh, Converter={StaticResource InvBoolFlip}}" GroupName="cb"/>
+                    <RadioButton Content="High beam" IsChecked="{Binding ShowHigh}" GroupName="cb"/>
+                </StackPanel>
+                <TextBlock Text="Left vs right headlight" Style="{StaticResource H2}" Margin="6,6,0,0"/>
+                <ItemsControl ItemsSource="{Binding LeftRight}" ItemTemplate="{StaticResource CompareCellTemplate}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <TextBlock Text="{Binding LrSummary}" Margin="8" FontSize="14"/>
+                <TextBlock Text="Before vs after adjustment" Style="{StaticResource H2}" Margin="6,12,0,0"/>
+                <ItemsControl ItemsSource="{Binding BeforeAfter}" ItemTemplate="{StaticResource CompareCellTemplate}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <TextBlock Text="{Binding BaSummary}" Margin="8" FontSize="14" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- ===================== INTENSITY ===================== -->
+    <DataTemplate DataType="{x:Type vm:IntensityViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="220"/></Grid.RowDefinitions>
+            <Border Grid.ColumnSpan="2" Style="{StaticResource Card}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Refresh" Command="{Binding RenderCommand}"/>
+                    <CheckBox DockPanel.Dock="Right" Content="Log scale with overlays" IsChecked="{Binding LogScale}" VerticalAlignment="Center" Margin="10,0"/>
+                    <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6"><Image Source="{Binding Image}" Stretch="Fill" x:Name="img"/></Border>
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Padding="6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Vertical profile" Style="{StaticResource Label}"/>
+                    <Viewbox Stretch="Fill"><Canvas Width="200" Height="{Binding Image.PixelHeight, FallbackValue=200}"><Polyline Points="{Binding VProfile}" Stroke="{StaticResource Cyan}" StrokeThickness="1"/></Canvas></Viewbox>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Horizontal profile through hot-spot (relative)" Style="{StaticResource Label}"/>
+                    <Viewbox Stretch="Fill"><Canvas Width="{Binding Image.PixelWidth, FallbackValue=200}" Height="200"><Polyline Points="{Binding HProfile}" Stroke="{StaticResource Cyan}" StrokeThickness="1"/></Canvas></Viewbox>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Colour scale" Style="{StaticResource Label}"/>
+                    <Rectangle Height="18" RadiusX="2" RadiusY="2">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#0A0C12" Offset="0"/><GradientStop Color="#141E46" Offset="0.05"/><GradientStop Color="#006EA0" Offset="0.2"/>
+                                <GradientStop Color="#00C8DC" Offset="0.4"/><GradientStop Color="#78E678" Offset="0.6"/><GradientStop Color="#FADC3C" Offset="0.8"/>
+                                <GradientStop Color="#FF7828" Offset="0.95"/><GradientStop Color="#FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <DockPanel><TextBlock Text="0.001" FontSize="10"/><TextBlock Text="1.0 (peak)" FontSize="10" HorizontalAlignment="Right"/></DockPanel>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8" Text="Relative to the beam maximum of this capture. Not lux, lumen or candela."/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== HISTORY ===================== -->
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Compare" Command="{Binding CompareCommand}"/>
+                            <Button Content="Report" Style="{StaticResource Primary}" Command="{Binding OpenReportCommand}"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search vehicle or VIN"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding Inspection.Id}" Width="50"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="140"/>
+                            <DataGridTextColumn Header="Vehicle" Binding="{Binding Vehicle}" Width="*"/>
+                            <DataGridTextColumn Header="VIN" Binding="{Binding Vin}" Width="170"/>
+                            <DataGridTextColumn Header="Technician" Binding="{Binding Inspection.Technician}" Width="120"/>
+                            <DataGridTextColumn Header="Target" Binding="{Binding Rule}" Width="*"/>
+                            <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="90"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Inspection.Status}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Card}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button DockPanel.Dock="Right" Content="Open analysis" Command="{Binding OpenAnalysisCommand}"/>
+                        <TextBlock Text="Measurements" Style="{StaticResource H2}"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Measurements}" SelectedItem="{Binding SelectedMeasurement}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="80"/>
+                            <DataGridTextColumn Header="Lamp" Binding="{Binding Lamp}" Width="70"/>
+                            <DataGridTextColumn Header="Beam" Binding="{Binding Beam}" Width="60"/>
+                            <DataGridTextColumn Header="Phase" Binding="{Binding Phase}" Width="70"/>
+                            <DataGridTextColumn Header="Vertical (k=2)" Binding="{Binding Vertical}" Width="190"/>
+                            <DataGridTextColumn Header="Horizontal (k=2)" Binding="{Binding Horizontal}" Width="150"/>
+                            <DataGridTextColumn Header="Outcome" Binding="{Binding Outcome}" Width="*"/>
+                            <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===================== REPORT ===================== -->
+    <DataTemplate DataType="{x:Type vm:ReportViewModel}">
+        <Border Style="{StaticResource Card}" MaxWidth="900" HorizontalAlignment="Left">
+            <StackPanel>
+                <TextBlock Text="Preliminary diagnostic &amp; adjustment-assistance report (PDF)" Style="{StaticResource H2}"/>
+                <TextBlock Style="{StaticResource Muted}" Text="Reports are explicitly NOT roadworthiness certificates until the complete system is independently validated and approved where required. Simulated data is watermarked on every page."/>
+                <TextBlock Text="Inspection" Style="{StaticResource Label}"/>
+                <ComboBox ItemsSource="{Binding Inspections}" SelectedItem="{Binding Selected}">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock><Run Text="{Binding Inspection.Id, Mode=OneWay, StringFormat='#{0}'}"/> · <Run Text="{Binding Date, Mode=OneWay}"/> · <Run Text="{Binding Vehicle, Mode=OneWay}"/> · <Run Text="{Binding Count, Mode=OneWay}"/> measurements · <Run Text="{Binding Origin, Mode=OneWay}"/></TextBlock></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Text="Inspection notes" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding Notes}" AcceptsReturn="True" Height="120" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                <TextBlock Text="Technician name for signature" Style="{StaticResource Label}"/>
+                <TextBox Text="{Binding Signature}"/>
+                <WrapPanel Margin="0,12">
+                    <Button Content="Generate PDF report" Style="{StaticResource Primary}" Command="{Binding GenerateCommand}"/>
+                    <Button Content="Open last report" Command="{Binding OpenCommand}"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- ===================== DEVICES ===================== -->
+    <DataTemplate DataType="{x:Type vm:DevicesViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Paired measuring devices" Style="{StaticResource H2}"/>
+                        <DataGrid ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" Height="160">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="140"/>
+                                <DataGridTextColumn Header="Device ID" Binding="{Binding DeviceId}" Width="*"/>
+                                <DataGridTextColumn Header="Paired" Binding="{Binding PairedAt, StringFormat=yyyy-MM-dd HH:mm}" Width="140"/>
+                                <DataGridCheckBoxColumn Header="Revoked" Binding="{Binding Revoked}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <WrapPanel>
+                            <Button Content="Revoke selected" Command="{Binding RevokeCommand}"/>
+                            <Button Content="Import intrinsic calibration…" Command="{Binding ImportIntrinsicsCommand}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Capabilities}" Style="{StaticResource Muted}"/>
+                        <TextBlock Text="{Binding Message}" Foreground="{StaticResource Warn}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Calibration records" Style="{StaticResource H2}"/>
+                        <DataGrid ItemsSource="{Binding Calibrations}" Height="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Created" Binding="{Binding Created, StringFormat=yyyy-MM-dd HH:mm}" Width="140"/>
+                                <DataGridTextColumn Header="Station" Binding="{Binding Station}" Width="*"/>
+                                <DataGridTextColumn Header="Device" Binding="{Binding DeviceId}" Width="*"/>
+                                <DataGridTextColumn Header="Operator" Binding="{Binding Operator}" Width="110"/>
+                                <DataGridTextColumn Header="Markers" Binding="{Binding Markers}" Width="70"/>
+                                <DataGridTextColumn Header="RMS (mm)" Binding="{Binding ResidualMm, StringFormat=0.00}" Width="80"/>
+                                <DataGridCheckBoxColumn Header="Intrinsics verified" Binding="{Binding IntrinsicsVerified}" Width="120"/>
+                                <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Optional modules" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{Binding AiStatus}" TextWrapping="Wrap" Margin="0,2"/>
+                        <TextBlock Text="{Binding PhotometerStatus}" TextWrapping="Wrap" Margin="0,2"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Audit log" Style="{StaticResource H2}"/>
+                        <DataGrid ItemsSource="{Binding Audit}" Height="220">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Time" Binding="{Binding Ts, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
+                                <DataGridTextColumn Header="Actor" Binding="{Binding Actor}" Width="110"/>
+                                <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="170"/>
+                                <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- ===================== SETTINGS ===================== -->
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+        <Border Style="{StaticResource Card}" MaxWidth="760" HorizontalAlignment="Left">
+            <StackPanel>
+                <TextBlock Text="Workshop" Style="{StaticResource H2}"/>
+                <TextBlock Text="Workshop name" Style="{StaticResource Label}"/><TextBox Text="{Binding WorkshopName}"/>
+                <TextBlock Text="Address" Style="{StaticResource Label}"/><TextBox Text="{Binding WorkshopAddress}"/>
+                <TextBlock Text="Default technician" Style="{StaticResource Label}"/><TextBox Text="{Binding Technician}"/>
+                <TextBlock Text="Measurement" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                <TextBlock Text="Frames averaged per live reading (1–30)" Style="{StaticResource Label}"/><TextBox Text="{Binding Frames}" Width="120" HorizontalAlignment="Left"/>
+                <CheckBox Content="Audio feedback when the beam enters the target band" IsChecked="{Binding Audio}"/>
+                <TextBlock Text="Device link" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                <TextBlock Text="TCP port (WSS)" Style="{StaticResource Label}"/><TextBox Text="{Binding Port}" Width="120" HorizontalAlignment="Left"/>
+                <TextBlock Text="Data" Style="{StaticResource H2}" Margin="0,14,0,6"/>
+                <TextBlock Text="{Binding DataFolder}" FontFamily="{StaticResource NumFont}" FontSize="12"/>
+                <WrapPanel Margin="0,10">
+                    <Button Content="Save" Style="{StaticResource Primary}" Command="{Binding SaveCommand}"/>
+                    <Button Content="Open data folder" Command="{Binding OpenDataFolderCommand}"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding Message}" Foreground="{StaticResource Warn}"/>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>SmartBeam stand - side view (schematic, not to scale for manufacture)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L6,3 L0,6 z" fill="#000"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .t { font-size: 3px; }
+      .s { font-size: 2.4px; fill: #333; }
+      .h { font-size: 4.2px; font-weight: bold; }
+      .dim { stroke: #000; stroke-width: 0.18; marker-start: url(#a); marker-end: url(#a); }
+      .ext { stroke: #777; stroke-width: 0.12; }
+      .part { fill: #d9d9d9; stroke: #000; stroke-width: 0.3; }
+      .alu { fill: #c8d3de; stroke: #000; stroke-width: 0.3; }
+      .steel { fill: #8a8a8a; stroke: #000; stroke-width: 0.3; }
+      .ghost { fill: none; stroke: #555; stroke-width: 0.25; stroke-dasharray: 1.5 1; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="210" height="297" fill="#fff"/>
+
+  <text x="105" y="12" class="h" text-anchor="middle">AutoDCL SmartBeam Pro - mobile iPhone stand - SIDE VIEW</text>
+  <text x="105" y="18" class="t" text-anchor="middle">Screen is to the RIGHT; the vehicle is behind the stand (to the left, off-axis so the stand casts no shadow).</text>
+  <text x="105" y="23" class="t" text-anchor="middle" fill="#b00000">SCHEMATIC - NOT TO SCALE FOR MANUFACTURE. Drawn approx. 1:10. All dimensions in mm are PROTOTYPE DESIGN TARGETS.</text>
+
+  <!-- Floor -->
+  <line x1="15" y1="262" x2="195" y2="262" stroke="#000" stroke-width="0.5"/>
+
+  <!-- Levelling feet (centres +/-330 in depth) -->
+  <rect x="69" y="261" width="6" height="1" class="steel"/>
+  <line x1="72" y1="261" x2="72" y2="249.5" stroke="#000" stroke-width="0.6"/>
+  <rect x="135" y="261" width="6" height="1" class="steel"/>
+  <line x1="138" y1="261" x2="138" y2="249.5" stroke="#000" stroke-width="0.6"/>
+  <!-- Casters (centres +/-290) with swivel offset -->
+  <rect x="73" y="249.5" width="6" height="2.5" class="steel"/>
+  <circle cx="78" cy="256.5" r="5" class="part"/>
+  <rect x="131" y="249.5" width="6" height="2.5" class="steel"/>
+  <circle cx="136" cy="256.5" r="5" class="part"/>
+  <text x="146" y="255" class="s">caster swivel offset</text>
+  <text x="146" y="258" class="s">approx. 40 (assumed)</text>
+
+  <!-- Base frame depth 700 -->
+  <rect x="70" y="245.5" width="70" height="4" class="steel"/>
+  <rect x="85" y="244.3" width="40" height="1.2" class="steel"/>
+
+  <!-- Gussets -->
+  <path d="M99,244.3 L91,244.3 L99,234 z" class="part"/>
+  <path d="M103,244.3 L111,244.3 L103,234 z" class="part"/>
+
+  <!-- Outer stage (40 deep) -->
+  <rect x="99" y="144.3" width="4" height="100" class="alu"/>
+  <!-- Linear guide -->
+  <rect x="103" y="150" width="0.8" height="90" fill="#555"/>
+  <!-- Inner stage extended (+400), solid in this view -->
+  <rect x="103.8" y="103" width="4" height="100" class="alu"/>
+  <!-- Inner stage retracted phantom -->
+  <rect x="103.8" y="143" width="4" height="100" class="ghost"/>
+  <!-- Lead screw -->
+  <line x1="108.4" y1="105" x2="108.4" y2="200" stroke="#000" stroke-width="0.35" stroke-dasharray="0.6 0.4"/>
+  <!-- Handwheel at top -->
+  <rect x="104.3" y="100.5" width="7" height="2.5" class="part"/>
+  <text x="112.5" y="101.5" class="s">graduated handwheel, Tr12x3: 0.1 mm / graduation</text>
+
+  <!-- Height carriage on inner stage -->
+  <rect x="107.8" y="121" width="3" height="8" class="part"/>
+  <!-- Rail cross-section 40x40 -->
+  <rect x="110.8" y="123" width="4" height="4" class="alu"/>
+  <!-- Geared head -->
+  <rect x="110.3" y="117" width="5" height="6" class="part"/>
+  <!-- Clamp + phone (landscape, back = camera facing screen to the right) -->
+  <rect x="111.8" y="108.6" width="2.4" height="8.4" class="part"/>
+  <rect x="114.2" y="108.6" width="0.9" height="7.2" fill="#333"/>
+  <!-- Line of sight -->
+  <line x1="115.5" y1="112" x2="180" y2="112" stroke="#b00000" stroke-width="0.3" marker-end="url(#a)"/>
+  <text x="150" y="110.5" class="s" fill="#b00000" text-anchor="middle">camera line of sight -> screen</text>
+  <!-- Pitch range arc -->
+  <path d="M128,104.6 A16,16 0 0 1 128,119.4" fill="none" stroke="#555" stroke-width="0.2" stroke-dasharray="1 0.7"/>
+  <text x="130" y="122.5" class="s">pitch +/-30 (roll +/-15, yaw 360 + fine)</text>
+
+  <!-- Labels -->
+  <line x1="99" y1="200" x2="60" y2="200" class="ext"/>
+  <text x="59" y="199" class="s" text-anchor="end">outer stage 80x40</text>
+  <text x="59" y="202" class="s" text-anchor="end">(bolted, gusseted)</text>
+  <line x1="104" y1="170" x2="60" y2="170" class="ext"/>
+  <text x="59" y="169" class="s" text-anchor="end">inner stage 40x40 on</text>
+  <text x="59" y="172" class="s" text-anchor="end">linear guide; index 0/+400</text>
+  <line x1="111" y1="125" x2="135" y2="140" class="ext"/>
+  <text x="136" y="141" class="s">rail 40x40 (runs into the page)</text>
+  <line x1="114" y1="108" x2="135" y2="96" class="ext"/>
+  <text x="136" y="95" class="s">phone in protective enclosure;</text>
+  <text x="136" y="98" class="s">camera/LiDAR unobstructed; USB-C free</text>
+
+  <!-- Dimensions: depth -->
+  <line x1="70" y1="271" x2="140" y2="271" class="dim"/>
+  <text x="105" y="270" class="t" text-anchor="middle">700 (base frame depth)</text>
+  <line x1="72" y1="277" x2="138" y2="277" class="dim"/>
+  <text x="105" y="276" class="t" text-anchor="middle">660 (levelling-foot centres)</text>
+  <line x1="78" y1="283" x2="136" y2="283" class="dim"/>
+  <text x="105" y="282" class="t" text-anchor="middle">580 (caster centres)</text>
+  <line x1="70" y1="262" x2="70" y2="272" class="ext"/>
+  <line x1="140" y1="262" x2="140" y2="272" class="ext"/>
+
+  <!-- Heights -->
+  <line x1="62" y1="262" x2="62" y2="245.5" class="dim"/>
+  <line x1="60" y1="245.5" x2="70" y2="245.5" class="ext"/>
+  <text x="60.5" y="255" class="t" text-anchor="end">165</text>
+  <text x="60.5" y="258.5" class="s" text-anchor="end">frame top</text>
+  <line x1="30" y1="262" x2="30" y2="144.3" class="dim"/>
+  <line x1="28" y1="144.3" x2="99" y2="144.3" class="ext"/>
+  <text x="28.5" y="205" class="t" text-anchor="end">approx. 1180</text>
+  <text x="28.5" y="208.5" class="s" text-anchor="end">transport height</text>
+  <text x="28.5" y="211.5" class="s" text-anchor="end">(retracted, excl. head)</text>
+  <line x1="45" y1="262" x2="45" y2="112" class="dim"/>
+  <line x1="43" y1="112" x2="111" y2="112" class="ext"/>
+  <text x="43.5" y="140" class="t" text-anchor="end">1500</text>
+  <text x="43.5" y="143.5" class="s" text-anchor="end">camera</text>
+
+  <text x="105" y="291" class="s" text-anchor="middle">Measurement mode: feet down, casters unloaded. Move only with mast retracted and head centred. See mount-specification.md.</text>
+</svg>

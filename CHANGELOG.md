@@ -1,0 +1,37 @@
+# Changelog
+
+## [0.1.0] — 2026-12-15 — Engineering prototype (unvalidated)
+
+### Added
+- **Windows desktop (WPF, .NET 10).** Screens:
+  - dashboard;
+  - connect device (QR pairing, manual entry);
+  - vehicles and customers;
+  - new inspection;
+  - 14-step calibration wizard;
+  - live beam aiming with overlays;
+  - low/high-beam analysis with uncertainty budget;
+  - left/right and before/after comparison;
+  - relative intensity view;
+  - history, PDF report, devices and calibrations with audit log, settings.
+- **Measurement core.**
+  - Fiducial screen registration (DLT homography) and Brown–Conrady lens model.
+  - Rectification, linear ambient subtraction, temporal averaging.
+  - Gradient cut-off detection, RANSAC + local hinge elbow fit.
+  - Hot-spot centroid and relative sharpness index.
+  - GUM-style uncertainty (k = 2) and guard-banded decisions with Inconclusive/Invalid.
+- **Rule catalogue** with sources: GB MOT 4.1.2 dipped / British-American main beam; UN R48 06 and 09 series (type-approval reference). Technician-defined targets require a source.
+- **Simulator.**
+  - Analytic beam model (RHT/LHT, low/high), perspective camera with distortion, noise, flicker, saturation and vibration.
+  - Keyboard and slider control; simulated link interruption.
+  - Every value is labelled *Simulated*; reports are watermarked.
+- **Device link.** WSS server, pinned self-signed certificate, one-time pairing, challenge–response, HMAC + sequence numbers, DPAPI-stored secrets.
+- **Storage and reports.** SQLite storage with audit log; PDF reports (MigraDoc 6.2.4, MIT).
+- **Tests.** 58 automated tests.
+- **Distribution.** Single-file executable and Inno Setup installer.
+- **iOS companion source** (not compiled), ML pipeline (no model), hardware specification, BOM, drawings, calibration targets.
+- **Documentation.** Feasibility study, standards register, architecture and ADRs, calibration, validation plan, security, data schema, user guide.
+
+### Known limitations
+- No real-device or reference-instrument validation. iOS code not compiled. Executables are unsigned.
+- PDF library pinned to the last MIT version (6.2.4).

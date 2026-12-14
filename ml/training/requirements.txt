@@ -1,0 +1,20 @@
+# SmartBeam ML training environment (Python 3.11 recommended for the torch/coremltools combination).
+#
+# STATUS: NOT INSTALLED / NOT TESTED in the authoring environment. Versions are plausible pins chosen for
+# mutual compatibility but have NOT been resolved or run together. Before first use:
+#   python -m venv .venv-ml && .venv-ml\Scripts\pip install -r ml/training/requirements.txt
+#   python ml/training/model.py            # instantiates the network and checks the parameter budget
+# then freeze the exact resolved set (pip freeze > ml/training/requirements.lock.txt) and commit it.
+# Core ML conversion (coremltools) is supported on macOS and Linux; run convert_coreml.py on macOS.
+#
+# synth_dataset.py, split.py, metrics.py, annotate.py and evaluate.py --predictions/--oracle need only numpy.
+
+torch==2.7.0
+torchvision==0.22.0
+numpy==1.26.4            # conservative pin for torch/coremltools; synth_dataset.py itself was run with numpy 2.4
+opencv-python-headless==4.10.0.84   # for scripts/calibrate_intrinsics.py; annotate.py's GUI needs opencv-python (non-headless) instead
+coremltools==9.0
+pyyaml==6.0.2
+tqdm==4.67.1
+scikit-learn==1.5.2
+jsonschema==4.23.0       # annotate.py validate (optional)

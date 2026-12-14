@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>SmartBeam stand - front view (schematic, not to scale for manufacture)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L6,3 L0,6 z" fill="#000"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .t { font-size: 3px; }
+      .s { font-size: 2.4px; fill: #333; }
+      .h { font-size: 4.2px; font-weight: bold; }
+      .dim { stroke: #000; stroke-width: 0.18; marker-start: url(#a); marker-end: url(#a); }
+      .ext { stroke: #777; stroke-width: 0.12; }
+      .part { fill: #d9d9d9; stroke: #000; stroke-width: 0.3; }
+      .alu { fill: #c8d3de; stroke: #000; stroke-width: 0.3; }
+      .steel { fill: #8a8a8a; stroke: #000; stroke-width: 0.3; }
+      .ghost { fill: none; stroke: #555; stroke-width: 0.25; stroke-dasharray: 1.5 1; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="210" height="297" fill="#fff"/>
+
+  <!-- Title block -->
+  <text x="105" y="12" class="h" text-anchor="middle">AutoDCL SmartBeam Pro - mobile iPhone stand - FRONT VIEW</text>
+  <text x="105" y="18" class="t" text-anchor="middle">Viewed from the screen toward the stand (the phone camera looks at the viewer).</text>
+  <text x="105" y="23" class="t" text-anchor="middle" fill="#b00000">SCHEMATIC - NOT TO SCALE FOR MANUFACTURE. Drawn approx. 1:10. All dimensions in mm are PROTOTYPE DESIGN TARGETS.</text>
+
+  <!-- Floor -->
+  <line x1="15" y1="262" x2="195" y2="262" stroke="#000" stroke-width="0.5"/>
+  <text x="195" y="266" class="s" text-anchor="end">floor (feet down = measurement mode)</text>
+
+  <!-- Levelling feet (centres +/-380) -->
+  <rect x="64" y="261" width="6" height="1" class="steel"/>
+  <line x1="67" y1="261" x2="67" y2="249.5" stroke="#000" stroke-width="0.6"/>
+  <rect x="140" y="261" width="6" height="1" class="steel"/>
+  <line x1="143" y1="261" x2="143" y2="249.5" stroke="#000" stroke-width="0.6"/>
+
+  <!-- Casters (centres +/-340), lifted approx. 5 mm in measurement mode -->
+  <rect x="68" y="249.5" width="6" height="2.5" class="steel"/>
+  <circle cx="71" cy="256.5" r="5" class="part"/>
+  <rect x="136" y="249.5" width="6" height="2.5" class="steel"/>
+  <circle cx="139" cy="256.5" r="5" class="part"/>
+
+  <!-- Base frame 800 wide, z 125..165 -->
+  <rect x="65" y="245.5" width="80" height="4" class="steel"/>
+  <!-- Ballast plate 450 wide -->
+  <rect x="82.5" y="244.3" width="45" height="1.2" class="steel"/>
+  <text x="128.5" y="243.6" class="s">ballast plate (removable)</text>
+
+  <!-- Mast outer stage (80 wide), z 177..1177 -->
+  <rect x="101" y="144.3" width="8" height="100" class="alu"/>
+  <!-- Mast inner stage extended +400 (shown), z 590..1590 -->
+  <rect x="103" y="103" width="4" height="100" class="alu"/>
+  <!-- Inner stage retracted (phantom), z 190..1190 -->
+  <rect x="103" y="143" width="4" height="100" class="ghost"/>
+  <line x1="103" y1="215" x2="80" y2="215" class="ext"/>
+  <text x="79" y="214" class="s" text-anchor="end">inner stage retracted</text>
+  <text x="79" y="217" class="s" text-anchor="end">(phantom, index 0)</text>
+
+  <!-- Height carriage, rail, head, clamp, phone at camera height 1500 (inner stage extended) -->
+  <rect x="100" y="121" width="10" height="8" class="part"/>
+  <rect x="55" y="123" width="100" height="4" class="alu"/>
+  <rect x="101" y="117" width="8" height="6" class="part"/>
+  <rect x="96" y="115.8" width="18" height="1.2" class="part"/>
+  <rect x="97.5" y="108.6" width="15" height="7.2" rx="1" fill="#333" stroke="#000" stroke-width="0.3"/>
+  <rect x="98.3" y="109.3" width="4.2" height="4.2" fill="none" stroke="#fff" stroke-width="0.25" stroke-dasharray="0.8 0.5"/>
+  <line x1="98.3" y1="109.3" x2="80" y2="104" class="ext"/>
+  <text x="79" y="103" class="s" text-anchor="end">camera + LiDAR keep-out (dashed):</text>
+  <text x="79" y="106" class="s" text-anchor="end">dims from Apple Accessory Design Guidelines</text>
+
+  <!-- Phantom head at rail end X=+450 -->
+  <rect x="146" y="117" width="8" height="6" class="ghost"/>
+  <rect x="142.5" y="108.6" width="15" height="7.2" class="ghost"/>
+  <text x="150" y="106.5" class="s" text-anchor="middle">head at rail end (phantom)</text>
+
+  <!-- Labels with leaders -->
+  <line x1="155" y1="125" x2="168" y2="132" class="ext"/>
+  <text x="169" y="133" class="s">horizontal rail 40x40, 1000, centre-zero scale</text>
+  <line x1="110" y1="125" x2="168" y2="141" class="ext"/>
+  <text x="169" y="142" class="s">lead-screw height carriage + lock</text>
+  <line x1="109" y1="120" x2="168" y2="150" class="ext"/>
+  <text x="169" y="151" class="s">geared 3-axis head (pitch/yaw/roll)</text>
+  <line x1="109" y1="190" x2="168" y2="190" class="ext"/>
+  <text x="169" y="189" class="s">two-stage sliding mast:</text>
+  <text x="169" y="192" class="s">outer 80x40 / inner 40x40</text>
+  <text x="169" y="195" class="s">index 0 / +400, cam locks</text>
+  <line x1="145" y1="247" x2="168" y2="228" class="ext"/>
+  <text x="169" y="227" class="s">steel base frame 800 x 700</text>
+  <line x1="143" y1="255" x2="168" y2="236" class="ext"/>
+  <text x="169" y="235" class="s">4 levelling feet M12 (load path)</text>
+  <text x="169" y="238" class="s">4 total-lock casters D100 (transport)</text>
+
+  <!-- Camera height dimensions (floor to optical axis) -->
+  <line x1="40" y1="262" x2="40" y2="232" class="dim"/>
+  <line x1="38" y1="232" x2="58" y2="232" class="ext"/>
+  <text x="38.5" y="247" class="t" text-anchor="end">300</text>
+  <text x="38.5" y="251" class="s" text-anchor="end">min</text>
+  <line x1="28" y1="262" x2="28" y2="112" class="dim"/>
+  <line x1="26" y1="112" x2="97" y2="112" class="ext"/>
+  <text x="26.5" y="185" class="t" text-anchor="end">1500</text>
+  <text x="26.5" y="189" class="s" text-anchor="end">max</text>
+  <text x="20" y="80" class="s">camera height = optical axis above floor</text>
+  <text x="20" y="83" class="s">(setup aid only - not a measurement input)</text>
+  <text x="20" y="86" class="s">shown: inner stage at +400, carriage near top = 1500</text>
+
+  <!-- Rail length -->
+  <line x1="55" y1="92" x2="155" y2="92" class="dim"/>
+  <line x1="55" y1="90" x2="55" y2="123" class="ext"/>
+  <line x1="155" y1="90" x2="155" y2="123" class="ext"/>
+  <text x="105" y="90.5" class="t" text-anchor="middle">1000 (rail), head travel +/-450 about mast axis</text>
+
+  <!-- Base dimensions -->
+  <line x1="65" y1="271" x2="145" y2="271" class="dim"/>
+  <text x="105" y="270" class="t" text-anchor="middle">800 (base frame)</text>
+  <line x1="67" y1="277" x2="143" y2="277" class="dim"/>
+  <text x="105" y="276" class="t" text-anchor="middle">760 (levelling-foot centres)</text>
+  <line x1="71" y1="283" x2="139" y2="283" class="dim"/>
+  <text x="105" y="282" class="t" text-anchor="middle">680 (caster centres)</text>
+  <line x1="65" y1="262" x2="65" y2="272" class="ext"/>
+  <line x1="145" y1="262" x2="145" y2="272" class="ext"/>
+
+  <text x="105" y="291" class="s" text-anchor="middle">Mast axis = rail zero. See hardware/mount-specification.md for stability analysis, tolerances and verification tests V-01..V-15.</text>
+</svg>

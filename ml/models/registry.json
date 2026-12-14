@@ -1,0 +1,6 @@
+{
+  "registry_version": "0.1.0",
+  "note": "No model has been trained or validated. This list stays empty until a model passes the deployment gate in ml/README.md (held-out real reference-instrument data, not worse than the deterministic pipeline). Entries are appended only by ml/training/convert_coreml.py --register; development builds are never registered. The app treats any model output as advisory (ValueKind.AiPrediction) and never lets it override calibrated geometry.",
+  "entry_fields": ["name", "version (semver)", "artifact", "dataset_hashes", "split_hash", "git_commit", "metrics_file", "metrics_sha256", "deployment_gate", "advisory_only", "registered_at"],
+  "models": []
+}
