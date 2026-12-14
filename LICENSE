@@ -1,0 +1,24 @@
+Copyright (c) 2026 Gelai Manalastas. All rights reserved.
+
+AutoDCL SmartBeam Pro
+
+This repository and everything in it (source code, documentation, designs,
+drawings, calibration targets, scripts, models and build outputs) is
+proprietary. It is made publicly visible for reference only.
+
+No licence is granted. Without prior written permission from the copyright
+holder, you may not use, copy, modify, merge, publish, distribute,
+sublicense or sell any part of it, or create derivative works from it.
+Viewing it, and forking it on GitHub as allowed by the GitHub Terms of
+Service, does not grant any of these rights.
+
+Third-party components keep their own licences. They are listed in
+docs/third-party-licences.md, and nothing in this notice changes those terms.
+
+THIS SOFTWARE IS A PRELIMINARY ENGINEERING BUILD THAT HAS NOT BEEN VALIDATED
+FOR MEASUREMENT USE. IT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH
+THE SOFTWARE OR ITS USE.
+
+For licensing enquiries, open an issue on the GitHub repository.

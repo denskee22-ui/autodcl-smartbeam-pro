@@ -67,3 +67,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | 13 | Validation plan | `VALIDATION.md` |
 | 14 | User & developer docs | `docs/user-guide.md`, `DEVELOPMENT.md` |
 | 15 | Roadmap | `ROADMAP.md` |
+
+## Licence
+
+Proprietary, all rights reserved. See [LICENSE](LICENSE). The code is public for reference only; no right to use, copy or redistribute it is granted. Third-party components keep their own licences ([docs/third-party-licences.md](docs/third-party-licences.md)).
