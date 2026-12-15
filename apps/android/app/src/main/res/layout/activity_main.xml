@@ -65,8 +65,8 @@
                 android:orientation="horizontal">
 
                 <Button android:id="@+id/btnScan" style="@style/SbButton" android:text="Scan pairing code" />
+                <Button android:id="@+id/btnPaste" style="@style/SbButton" android:text="Paste pairing code" />
                 <Button android:id="@+id/btnManual" style="@style/SbButton" android:text="Manual entry" />
-                <Button android:id="@+id/btnConnect" style="@style/SbButton" android:text="Connect" />
             </LinearLayout>
 
             <LinearLayout
@@ -74,6 +74,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
+                <Button android:id="@+id/btnConnect" style="@style/SbButton" android:text="Connect" />
                 <Button android:id="@+id/btnLock" style="@style/SbButton" android:text="Lock exposure" />
                 <Button android:id="@+id/btnUnlock" style="@style/SbButton" android:text="Unlock / re-meter" />
                 <Button android:id="@+id/btnForget" style="@style/SbButton" android:text="Forget pairing" />

@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.7] — 2026-12-15 — Android scanner fixes (unvalidated)
+
+Android app only; the desktop stays at 0.1.6.
+
+### Fixed
+- **The in-app QR scanner did not recognise the pairing code on a monitor**, although the phone's own camera read it. The scanner now:
+  - uses the largest 16:9 camera stream up to 1920×1080;
+  - checks the centre of the image first, then the whole frame, each also with inverted colours;
+  - shows how many frames it has checked, and says so if no camera frames arrive.
+
+### Added
+- **Paste pairing code.** Scan the workstation's code with any QR app (for example the phone camera), copy the `smartbeam://pair?…` text, then tap *Paste pairing code* in SmartBeam. The app asks you to confirm the workstation, as it does for links.
+
 ## [0.1.6] — 2026-12-15 — Easier pairing (unvalidated)
 
 ### Fixed

@@ -24,7 +24,7 @@ Native Android app (Kotlin, Camera2, Android 8.0 / API 26 or newer) that turns a
 2. Open it. Android asks to allow installs from that app (browser or Files); allow it once.
 3. Open **SmartBeam** and allow camera access.
 4. On the workstation, go to **Connect device → Phone (local Wi-Fi) → Generate pairing QR code**.
-5. In the phone app, tap **Scan pairing code** and point it at the QR code. Alternatively, scan it with the phone's camera and choose **Open with SmartBeam**; the app asks you to confirm the workstation. Without the app installed, the camera only shows the code as text.
+5. In the phone app, tap **Scan pairing code** and point it at the QR code. Alternatively, scan it with the phone's camera and choose **Open with SmartBeam**; the app asks you to confirm the workstation. Without the app installed, the camera only shows the code as text. A third way: scan with any QR app, copy the text, and tap **Paste pairing code** in SmartBeam.
 6. Both devices must be on the same Wi-Fi/LAN. Windows may ask to allow the workstation through the firewall; allow it on private networks only.
 
 The release APK is signed with the project key (certificate SHA-256 `1e7c8dd1…dab40903`). Updates must be signed with the same key, or Android refuses to install them over the existing app.

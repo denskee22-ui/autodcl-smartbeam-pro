@@ -27,7 +27,6 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
-import com.google.zxing.NotFoundException
 import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import java.util.concurrent.atomic.AtomicBoolean
@@ -45,7 +44,9 @@ class ScanActivity : Activity() {
     private var reader: ImageReader? = null
     private val decoding = AtomicBoolean(false)
     private val done = AtomicBoolean(false)
-    private val previewSize = Size(1280, 720)
+    private var previewSize = Size(1280, 720)
+    @Volatile private var framesAnalysed = 0
+    @Volatile private var lastStatusMs = 0L
     private val qr = MultiFormatReader().apply { setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE), DecodeHintType.TRY_HARDER to true)) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,7 +75,14 @@ class ScanActivity : Activity() {
     @Suppress("DEPRECATION")
     private fun open() {
         val cm = getSystemService(CAMERA_SERVICE) as CameraManager
-        val id = cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraMetadata.LENS_FACING_BACK } ?: return
+        val id = cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraMetadata.LENS_FACING_BACK }
+            ?: return status("No rear camera found.")
+        // A pairing code on a monitor is dense: use the largest supported 16:9 stream up to 1920×1080 (not a fixed 1280×720).
+        val map = cm.getCameraCharacteristics(id).get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+        val yuv = map?.getOutputSizes(ImageFormat.YUV_420_888)?.toList().orEmpty()
+        val prev = map?.getOutputSizes(SurfaceTexture::class.java)?.toList().orEmpty()
+        previewSize = yuv.filter { it.width <= 1920 && it.height <= 1080 && kotlin.math.abs(it.width * 9 - it.height * 16) < 32 && it in prev }
+            .maxByOrNull { it.width * it.height } ?: Size(1280, 720)
         reader = ImageReader.newInstance(previewSize.width, previewSize.height, ImageFormat.YUV_420_888, 2).apply {
             setOnImageAvailableListener({ r -> decode(r) }, handler)
         }
@@ -93,12 +101,31 @@ class ScanActivity : Activity() {
                         b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                         try { s.setRepeatingRequest(b.build(), null, handler) } catch (_: Exception) {}
                     }
-                    override fun onConfigureFailed(s: CameraCaptureSession) {}
+                    override fun onConfigureFailed(s: CameraCaptureSession) = status("Camera could not start (configuration failed). Close other camera apps and try again.")
                 }, handler)
             }
-            override fun onDisconnected(d: CameraDevice) { d.close() }
-            override fun onError(d: CameraDevice, error: Int) { d.close() }
+            override fun onDisconnected(d: CameraDevice) { d.close(); status("Camera was taken by another app.") }
+            override fun onError(d: CameraDevice, error: Int) { d.close(); status("Camera error $error. Close and reopen the scanner.") }
         }, handler)
+        // If no frame has been analysed after 3 s, say so instead of waiting silently.
+        handler.postDelayed({ if (framesAnalysed == 0 && !done.get()) status("No camera frames received yet. Close the scanner and try again, or use 'Paste pairing code'.") }, 3000)
+    }
+
+    private fun status(msg: String) { android.util.Log.w("SmartBeamScan", msg); runOnUiThread { hint.text = msg } }
+
+    /** Tries the centre of the frame first (more pixels per module), then the whole frame, each also with inverted colours. */
+    private fun tryDecode(y: ByteArray, w: Int, h: Int): String? {
+        val side = minOf(w, h)
+        val sources = listOf(
+            PlanarYUVLuminanceSource(y, w, h, (w - side) / 2, (h - side) / 2, side, side, false),
+            PlanarYUVLuminanceSource(y, w, h, 0, 0, w, h, false),
+        )
+        for (src in sources) for (lum in listOf(src, src.invert())) {
+            try { return qr.decodeWithState(BinaryBitmap(HybridBinarizer(lum))).text }
+            catch (e: com.google.zxing.ReaderException) { /* not found in this variant */ }
+            finally { qr.reset() }
+        }
+        return null
     }
 
     private fun decode(r: ImageReader) {
@@ -112,9 +139,13 @@ class ScanActivity : Activity() {
                 if (p.pixelStride == 1) for (row in 0 until h) { buf.position(row * rs); buf.get(y, row * w, w) }
                 else for (row in 0 until h) for (x in 0 until w) y[row * w + x] = buf.get(row * rs + x * p.pixelStride)
             } finally { img.close() }
-            val text = try {
-                qr.decodeWithState(BinaryBitmap(HybridBinarizer(PlanarYUVLuminanceSource(y, w, h, 0, 0, w, h, false)))).text
-            } catch (e: NotFoundException) { null } finally { qr.reset() }
+            val text = tryDecode(y, w, h)
+            framesAnalysed++
+            val now = System.currentTimeMillis()
+            if (text == null && now - lastStatusMs > 1000) {
+                lastStatusMs = now
+                runOnUiThread { hint.text = "Looking for the pairing code… ($framesAnalysed frames checked at ${w}×$h). Fill most of the screen with the code; avoid reflections." }
+            }
             if (text != null) {
                 try {
                     PairingInvite.parse(text)
@@ -126,7 +157,7 @@ class ScanActivity : Activity() {
                     runOnUiThread { hint.text = "That QR code is not a SmartBeam pairing code. ${e.message}" }
                 }
             }
-        } catch (_: IllegalStateException) { // image already closed
+        } catch (e: RuntimeException) { android.util.Log.w("SmartBeamScan", "decode failed", e) // keep scanning
         } finally { decoding.set(false) }
     }
 

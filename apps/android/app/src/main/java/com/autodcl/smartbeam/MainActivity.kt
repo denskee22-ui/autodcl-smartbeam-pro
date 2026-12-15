@@ -65,6 +65,7 @@ class MainActivity : Activity() {
 
         findViewById<Button>(R.id.btnScan).setOnClickListener { startScan() }
         findViewById<Button>(R.id.btnManual).setOnClickListener { manualEntry() }
+        findViewById<Button>(R.id.btnPaste).setOnClickListener { pasteCode() }
         connectButton.setOnClickListener { toggleConnect() }
         findViewById<Button>(R.id.btnLock).setOnClickListener { camera.setLocks(true, true, true); event("Exposure, focus and white balance locked.") }
         findViewById<Button>(R.id.btnUnlock).setOnClickListener { camera.setLocks(false, false, false); event("Unlocked: the camera is metering automatically again.") }
@@ -150,6 +151,20 @@ class MainActivity : Activity() {
         store.saveDesktop(target)
         event("Pairing with ${inv.desktopName.ifBlank { inv.host }} (${inv.host}:${inv.port})…")
         session.connect(target, inv.token)
+    }
+
+    /**
+     * Pairing via the clipboard: scan the workstation's code with any QR app (e.g. the phone camera), copy the
+     * smartbeam://pair?… text, then paste it here. Same confirmation as a link opened from outside the app.
+     */
+    private fun pasteCode() {
+        val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        val text = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()?.trim()
+        if (text.isNullOrEmpty()) { event("The clipboard is empty. Scan the workstation's code with the phone camera, copy the text, then tap Paste."); return }
+        // Accept the link anywhere in the copied text (QR apps sometimes add a title or line breaks).
+        val link = Regex("smartbeam://pair\\?\\S+", RegexOption.IGNORE_CASE).find(text.replace("\n", ""))?.value
+        if (link == null) { event("The clipboard does not contain a SmartBeam pairing code (it must start with smartbeam://pair?)."); return }
+        handlePairingLink(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(link)))
     }
 
     private fun manualEntry() {
