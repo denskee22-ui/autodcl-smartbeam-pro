@@ -1,6 +1,6 @@
 # AutoDCL SmartBeam Pro
 
-**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.5**
+**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.6**
 
 A phone on an adjustable stand images the vehicle's beam on a calibrated screen: an Android phone (app built, sideloaded APK) or an iPhone 15 Pro or newer (LiDAR; source only). A Windows workstation app registers the screen and detects the cut-off, elbow and hot-spot. It computes vertical/horizontal aim with expanded uncertainty and guides the technician to the selected target.
 
@@ -20,7 +20,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | Area | State |
 |---|---|
 | Windows app (WPF, .NET 10): 13 screens, simulator, calibration wizard, live aiming, analysis, comparison, history, PDF reports, device pairing | ✅ built, run, screenshot-checked |
-| Measurement core (homography, lens model, cut-off/elbow/hot-spot, uncertainty, guard-banded decisions, sourced rule catalogue) | ✅ 63 automated tests passing |
+| Measurement core (homography, lens model, cut-off/elbow/hot-spot, uncertainty, guard-banded decisions, sourced rule catalogue) | ✅ 65 automated tests passing |
 | Secure device link (WSS, pinned cert, pairing, HMAC) | ✅ desktop side tested over loopback; Android client tested against the real desktop server |
 | Single-file `AutoDCL-SmartBeam-Pro.exe` + Inno Setup installer | ✅ built by `scripts/build-release.ps1` (unsigned) |
 | Android measuring app (Kotlin, Camera2) | 🟡 signed APK built, unit + interop tests pass; **not yet run on a physical phone** |
@@ -57,7 +57,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | 1 | Windows source | `apps/windows/` |
 | 2 | Phone apps | `apps/android/` (signed APK in the GitHub release; not yet run on a phone), `apps/ios/` (not compiled) |
 | 3 | `AutoDCL-SmartBeam-Pro.exe` | `artifacts/publish/` (build output) |
-| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.5.exe` (build output) |
+| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.6.exe` (build output) |
 | 5 | Xcode project & deployment | `apps/ios/project.yml`, `apps/ios/README.md` |
 | 6 | Simulation mode | `SmartBeam.Simulation`, `--demo` |
 | 7 | Calibration target design | `assets/calibration-target/`, `hardware/calibration-screen-specification.md` |

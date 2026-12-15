@@ -71,9 +71,33 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.btnForget).setOnClickListener { forgetPairing() }
 
         if (!pose.hasGyroscope) event("This phone has no gyroscope: stand movement cannot be detected, so the workstation will treat it as moving.")
-        // Reconnect automatically to the paired workstation.
-        val d = store.desktop()
-        if (d != null && store.secret() != null) session.connect(d, null) else event("Not paired yet. Tap 'Scan pairing code'.")
+        // Opened from a pairing link (phone camera / QR app)? Confirm and pair. Otherwise reconnect to the paired workstation.
+        if (!handlePairingLink(intent)) {
+            val d = store.desktop()
+            if (d != null && store.secret() != null) session.connect(d, null) else event("Not paired yet. Tap 'Scan pairing code'.")
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handlePairingLink(intent)
+    }
+
+    /**
+     * smartbeam://pair?… opened from outside the app (e.g. the phone's camera app). A link can come from anywhere, so the
+     * technician must confirm the workstation before the phone pairs with it and starts sending images to it.
+     */
+    private fun handlePairingLink(intent: Intent?): Boolean {
+        val uri = intent?.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return false
+        intent.setData(null) // handle once (not again on rotation / recreation)
+        val inv = try { PairingInvite.parse(uri) } catch (e: IllegalArgumentException) { event(e.message ?: "Invalid pairing link."); return true }
+        AlertDialog.Builder(this)
+            .setTitle("Pair with this workstation?")
+            .setMessage("${inv.desktopName.ifBlank { "Workstation" }}\n${inv.host}:${inv.port}\n\nOnly continue if this is the code shown on your SmartBeam workstation right now.")
+            .setPositiveButton("Pair") { _, _ -> pairWith(inv) }
+            .setNegativeButton("Cancel") { _, _ -> event("Pairing link ignored.") }
+            .show()
+        return true
     }
 
     override fun onResume() {

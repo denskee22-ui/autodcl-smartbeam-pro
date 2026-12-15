@@ -54,4 +54,24 @@ public class AddressRankingTests
 
     [Fact]
     public void NoCandidatesGivesEmptyList() => Assert.Empty(LinkCertificates.RankAddresses([]));
+
+    [Fact]
+    public void OfferedList_HidesVirtualAdaptersWhenARealOneExists()
+    {
+        // Field case: a pairing code was generated for the Hyper-V switch (192.168.176.1) and the phone could not reach it.
+        var offered = LinkCertificates.SelectAddresses([
+            new C("192.168.176.1", "vEthernet (Default Switch)", "Hyper-V Virtual Ethernet Adapter", NetworkInterfaceType.Ethernet, false),
+            new C("192.168.100.28", "Ethernet 2", "Realtek USB GbE Family Controller", NetworkInterfaceType.Ethernet, true),
+        ]);
+        Assert.Equal(["192.168.100.28"], offered);
+    }
+
+    [Fact]
+    public void OfferedList_KeepsVirtualAdaptersWhenNothingElseExists()
+    {
+        var offered = LinkCertificates.SelectAddresses([
+            new C("172.17.0.1", "vEthernet (WSL)", "Hyper-V Virtual Ethernet Adapter #2", NetworkInterfaceType.Ethernet, false),
+        ]);
+        Assert.Equal(["172.17.0.1"], offered);
+    }
 }

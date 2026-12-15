@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6] — 2026-12-15 — Easier pairing (unvalidated)
+
+### Fixed
+- **Pairing from the phone's own camera.** Scanning the pairing code with the phone's camera or QR app only showed the code as text. The Android app now registers the `smartbeam://pair` link, so the camera offers *Open with SmartBeam*. The app asks the technician to confirm the workstation before pairing.
+- **No more pairing codes for unreachable addresses.** The desktop no longer offers virtual adapters (Hyper-V, WSL, Docker, VPN) when a real network adapter exists. A code had again been generated for `192.168.176.1`. 2 new tests (65 in total).
+- The desktop's pairing hint says the phone app must be installed first, and how to scan.
+
 ## [0.1.5] — 2026-12-15 — Android measuring app (unvalidated)
 
 ### Added

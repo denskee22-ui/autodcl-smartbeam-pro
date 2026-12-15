@@ -64,7 +64,19 @@ public static class LinkCertificates
                 if (a.Address.AddressFamily == AddressFamily.InterNetwork && IsPrivate(a.Address))
                     candidates.Add(new AddressCandidate(a.Address.ToString(), n.Name, n.Description, n.NetworkInterfaceType, gateway));
         }
-        return RankAddresses(candidates);
+        return SelectAddresses(candidates);
+    }
+
+    /// <summary>
+    /// Ranked addresses to offer for pairing. Virtual switches (Hyper-V, WSL, Docker) and VPN adapters are left out
+    /// whenever a real adapter exists: a phone on the workshop Wi-Fi can never reach them, and offering them led to
+    /// pairing codes for an unreachable address. They are still offered when nothing else exists; any address can be typed.
+    /// </summary>
+    public static IReadOnlyList<string> SelectAddresses(IEnumerable<AddressCandidate> candidates)
+    {
+        var all = candidates.ToList();
+        var real = all.Where(c => !IsVirtual(c)).ToList();
+        return RankAddresses(real.Count > 0 ? real : all);
     }
 
     /// <summary>One IPv4 address on one adapter, as seen when choosing the pairing address.</summary>
@@ -81,11 +93,14 @@ public static class LinkCertificates
             .OrderByDescending(x => x.score).ThenBy(x => x.i)
             .Select(x => x.c.Address).Distinct().ToList();
 
+    private static bool IsVirtual(AddressCandidate c) =>
+        VirtualMarkers.Any(m => c.InterfaceName.Contains(m, StringComparison.OrdinalIgnoreCase)
+                             || c.Description.Contains(m, StringComparison.OrdinalIgnoreCase))
+        || c.Type is NetworkInterfaceType.Tunnel or NetworkInterfaceType.Ppp;
+
     private static int Score(AddressCandidate c)
     {
-        bool isVirtual = VirtualMarkers.Any(m => c.InterfaceName.Contains(m, StringComparison.OrdinalIgnoreCase)
-                                              || c.Description.Contains(m, StringComparison.OrdinalIgnoreCase))
-                         || c.Type is NetworkInterfaceType.Tunnel or NetworkInterfaceType.Ppp;
+        bool isVirtual = IsVirtual(c);
         bool physical = c.Type is NetworkInterfaceType.Wireless80211 or NetworkInterfaceType.Ethernet
             or NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.FastEthernetT or NetworkInterfaceType.FastEthernetFx;
         int s = 0;
