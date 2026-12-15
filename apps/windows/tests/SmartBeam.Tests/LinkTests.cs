@@ -107,7 +107,8 @@ public class LinkTests
 
     /// <summary>
     /// Cross-platform golden vectors. The SAME literals are asserted in
-    /// apps/ios/SmartBeamKit/Tests/SmartBeamKitTests/ProtocolTests.swift, so a Swift/C# mismatch fails one side.
+    /// apps/ios/SmartBeamKit/Tests/SmartBeamKitTests/ProtocolTests.swift and
+    /// apps/android/app/src/test/java/com/autodcl/smartbeam/link/ProtocolTest.kt, so a mismatch fails one side.
     /// </summary>
     [Fact]
     public void GoldenVectors_MatchSwiftKitTests()
@@ -176,9 +177,10 @@ public class LinkTests
         var payload = new byte[w * h * 2];
         for (int i = 0; i < w * h; i++) { ushort v = (ushort)(i * 10); payload[2 * i] = (byte)v; payload[2 * i + 1] = (byte)(v >> 8); }
         var fb = new FrameBody("measurement", "gray16le_linear", w, h, 0.008, 100, true, 1.0, true, true, true, Pose,
-            [50, 50, 31.5, 23.5], null, 2950, 123456789, LinkCrypto.Sha256Hex(payload));
+            [50, 50, 31.5, 23.5], null, 2950, 123456789, LinkCrypto.Sha256Hex(payload), CommandId: "cmd-42");
         await dev.SendFrame(fb, payload);
         var frame = await gotFrame.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal("cmd-42", frame.CommandId); // capture answers are matched to their command, never to a streamed frame
         Assert.Equal(DataOrigin.Device, frame.Origin);
         Assert.Equal("dev-1", frame.DeviceId);
         Assert.True(frame.Image.IsLinear);

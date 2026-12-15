@@ -53,7 +53,7 @@ public partial class CalibrationViewModel : PageViewModel
     {
         string[,] s =
         {
-            { "iPhone hardware compatibility", "Capabilities reported by the device (LiDAR, manual exposure, RAW)." },
+            { "Phone hardware compatibility", "Capabilities reported by the phone (manual exposure, LiDAR, RAW)." },
             { "Camera intrinsic calibration", "Imported checkerboard calibration (verified) or device-reported intrinsics (unverified)." },
             { "Lens distortion correction", "Brown–Conrady model from the intrinsic calibration; checked by marker residual." },
             { "Mount orientation zeroing", "IMU pitch/roll recorded as zero reference while the stand is still." },
@@ -107,7 +107,7 @@ public partial class CalibrationViewModel : PageViewModel
     {
         if (S.Source == SourceKind.Simulator) { Set(1, null, "SIMULATOR – no hardware checked."); return; }
         var cap = S.Link?.Capabilities;
-        if (cap is null) { Set(1, false, "No capabilities received. Connect the iPhone app."); return; }
+        if (cap is null) { Set(1, false, "No capabilities received. Connect the SmartBeam phone app."); return; }
         bool ok = cap.MaxExposureS > 0 && cap.MaxIso > 0;
         Set(1, ok ? (cap.HasLidar ? true : null) : false,
             $"{cap.Model}: manual exposure {(ok ? "yes" : "NO")}, LiDAR {(cap.HasLidar ? "yes" : "no (marker/tape distance only)")}, RAW {(cap.SupportsRaw ? "yes" : "no")}");

@@ -2,7 +2,7 @@
 
 ## Scope
 
-The local device link (iPhone ↔ workstation), the local database, and generated reports. No cloud services are used by the measurement workflow.
+The local device link (phone ↔ workstation), the local database, and generated reports. No cloud services are used by the measurement workflow.
 
 ## Device link
 
@@ -23,6 +23,8 @@ Design and rationale: [docs/adr/0005-link-security.md](docs/adr/0005-link-securi
 ## Data at rest
 
 - Device secrets: DPAPI (CurrentUser) in SQLite. Verified by test: no plaintext secret in the database or WAL files.
+- On the phone: Android encrypts the secret with a non-exportable AES-GCM key in the Android Keystore, with app backup disabled. iOS uses the Keychain (`ThisDeviceOnly`).
+- The Android app trusts only the pinned certificate fingerprint and accepts any host name (the desktop certificate is self-signed for an IP address).
 - The database contains customer names, VINs and contact details. Protect the Windows account, use BitLocker, and back up the data folder `%LOCALAPPDATA%\AutoDCL\SmartBeamPro`.
 - Audit log: pairing, revocation, calibration, inspections, measurements, reports.
 

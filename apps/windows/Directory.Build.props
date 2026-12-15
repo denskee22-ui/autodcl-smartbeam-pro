@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Company>AutoDCL</Company>
     <Product>AutoDCL SmartBeam Pro</Product>
-    <Version>0.1.4</Version>
+    <Version>0.1.5</Version>
     <Copyright>AutoDCL</Copyright>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>

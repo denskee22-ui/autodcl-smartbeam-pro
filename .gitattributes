@@ -1,0 +1,4 @@
+# Shell scripts must keep LF endings to run on macOS/Linux
+apps/android/gradlew text eol=lf
+*.sh text eol=lf
+*.jar binary

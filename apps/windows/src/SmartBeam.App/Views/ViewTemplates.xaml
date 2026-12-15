@@ -88,7 +88,7 @@
                     <StackPanel>
                         <TextBlock Text="Measurement source" Style="{StaticResource H2}"/>
                         <WrapPanel>
-                            <Button Content="iPhone (local Wi-Fi)" Style="{StaticResource Primary}" Command="{Binding UseDeviceCommand}"/>
+                            <Button Content="Phone (local Wi-Fi)" Style="{StaticResource Primary}" Command="{Binding UseDeviceCommand}"/>
                             <Button Content="Simulator" Command="{Binding UseSimulatorCommand}"/>
                             <Button Content="Disconnect" Command="{Binding DisconnectCommand}"/>
                         </WrapPanel>
@@ -100,7 +100,7 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="Security" Style="{StaticResource H2}"/>
-                        <TextBlock Style="{StaticResource Muted}" Text="The link uses TLS with this workstation's self-signed certificate. The iPhone pins the certificate fingerprint from the QR code. The one-time pairing code expires after 5 minutes; afterwards the iPhone authenticates with its own device secret (challenge–response) and every message is signed (HMAC-SHA256) with strictly increasing sequence numbers. No cloud service is used."/>
+                        <TextBlock Style="{StaticResource Muted}" Text="The link uses TLS with this workstation's self-signed certificate. The phone pins the certificate fingerprint from the QR code. The one-time pairing code expires after 5 minutes; afterwards the phone authenticates with its own device secret (challenge–response) and every message is signed (HMAC-SHA256) with strictly increasing sequence numbers. No cloud service is used."/>
                         <TextBlock Text="Certificate SHA-256" Style="{StaticResource Label}"/>
                         <TextBox Text="{Binding Fingerprint, Mode=OneWay}" IsReadOnly="True" FontFamily="{StaticResource NumFont}" FontSize="11"/>
                     </StackPanel>
@@ -108,7 +108,7 @@
             </StackPanel>
             <Border Grid.Column="1" Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Pair an iPhone" Style="{StaticResource H2}"/>
+                    <TextBlock Text="Pair a phone" Style="{StaticResource H2}"/>
                     <TextBlock Text="Workstation address on the workshop network" Style="{StaticResource Label}"/>
                     <ComboBox ItemsSource="{Binding Hosts}" SelectedItem="{Binding SelectedHost}" IsEditable="True" Text="{Binding SelectedHost}" Width="260" HorizontalAlignment="Left"/>
                     <Button Content="Generate pairing QR code" Style="{StaticResource Primary}" Command="{Binding GeneratePairingCommand}" HorizontalAlignment="Left" Margin="0,10"/>
@@ -116,7 +116,7 @@
                         <Image Source="{Binding QrImage}" Width="300" Height="300" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     </Border>
                     <TextBlock Text="{Binding ManualText}" FontFamily="{StaticResource NumFont}" FontSize="12" TextWrapping="Wrap" Margin="0,10"/>
-                    <TextBlock Style="{StaticResource Muted}" Text="In the SmartBeam iPhone app: Connect → Scan pairing code, or choose Manual entry and type the host, port, code and fingerprint. Both devices must be on the same local network. Windows may ask to allow the app through the firewall (private networks only)."/>
+                    <TextBlock Style="{StaticResource Muted}" Text="Open the SmartBeam phone app (Android or iPhone) and tap Scan pairing code, or use Manual entry and type the host, port, code and fingerprint. The phone's normal camera app cannot read this code. Both devices must be on the same local network. Windows may ask to allow the app through the firewall (private networks only)."/>
                 </StackPanel>
             </Border>
         </Grid>

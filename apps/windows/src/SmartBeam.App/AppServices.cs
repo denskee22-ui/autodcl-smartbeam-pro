@@ -92,7 +92,12 @@ public sealed class AppServices : IDisposable
             var cert = LinkCertificates.GetOrCreatePersistent();
             var link = new DeviceLinkServer(Db, cert);
             link.FrameArrived += (_, f) => { if (Source == SourceKind.Device) FrameArrived?.Invoke(this, f); };
-            link.DeviceConnected += (_, id) => { Db.Audit("link", "device.connected", id); RaiseChanged(); };
+            link.DeviceConnected += (_, id) =>
+            {
+                Db.Audit("link", "device.connected", id);
+                if (_liveStreamWanted) _ = SendLiveStreamCommandAsync(true); // a (re)connected phone does not remember the stream request
+                RaiseChanged();
+            };
             link.DeviceDisconnected += (_, id) => { Db.Audit("link", "device.disconnected", id); RaiseChanged(); };
             link.Log += (_, m) => Log?.Invoke(this, m);
             await link.StartAsync(LinkPort, IPAddress.Any);
@@ -147,17 +152,44 @@ public sealed class AppServices : IDisposable
         }
         if (Source == SourceKind.Device && Link is { IsConnected: true } link)
         {
+            // Only the frame that answers THIS command counts: streamed live frames (or a frame taken before the
+            // technician switched the lights) carry no / another commandId and must never satisfy a capture.
+            var commandId = Guid.NewGuid().ToString("N");
             var tcs = new TaskCompletionSource<MeasurementFrame>(TaskCreationOptions.RunContinuationsAsynchronously);
-            void Handler(object? s, MeasurementFrame f) => tcs.TrySetResult(f);
+            void Handler(object? s, MeasurementFrame f) { if (f.CommandId == commandId) tcs.TrySetResult(f); }
             link.FrameArrived += Handler;
             try
             {
-                await link.SendCommandAsync("capture_measurement", new System.Text.Json.Nodes.JsonObject { ["purpose"] = purpose.ToString().ToLowerInvariant(), ["count"] = 1 });
+                await link.SendCommandAsync("capture_measurement", new System.Text.Json.Nodes.JsonObject { ["purpose"] = purpose.ToString().ToLowerInvariant(), ["count"] = 1 }, commandId);
                 return await tcs.Task.WaitAsync(timeout ?? TimeSpan.FromSeconds(15));
             }
+            catch (TimeoutException) { throw new TimeoutException("The phone did not return the requested measurement frame within 15 s."); }
             finally { link.FrameArrived -= Handler; }
         }
         throw new InvalidOperationException("No measuring device or simulator is active.");
+    }
+
+    private bool _liveStreamWanted;
+
+    /// <summary>
+    /// Live beam aiming needs a continuous stream of measurement frames from the phone. The simulator streams anyway;
+    /// a phone streams only between start_measurement_stream and stop_measurement_stream.
+    /// </summary>
+    public async Task SetLiveStreamAsync(bool on)
+    {
+        _liveStreamWanted = on;
+        if (Source == SourceKind.Device) await SendLiveStreamCommandAsync(on);
+    }
+
+    private async Task SendLiveStreamCommandAsync(bool on)
+    {
+        try
+        {
+            if (Link is { IsConnected: true } link)
+                await link.SendCommandAsync(on ? "start_measurement_stream" : "stop_measurement_stream",
+                    on ? new System.Text.Json.Nodes.JsonObject { ["fps"] = 2 } : null);
+        }
+        catch (Exception ex) { Log?.Invoke(this, "Could not change the phone's live stream: " + ex.Message); }
     }
 
     public CameraIntrinsics IntrinsicsFor(MeasurementFrame f, out bool verified)

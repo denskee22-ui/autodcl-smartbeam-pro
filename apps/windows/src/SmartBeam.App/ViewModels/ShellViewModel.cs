@@ -92,8 +92,8 @@ public partial class ShellViewModel : ObservableObject
         (ConnectionText, ConnectionStatus) = s.Source switch
         {
             SourceKind.Simulator => ("SIMULATOR (synthetic data)", "sim"),
-            SourceKind.Device when s.Link?.IsConnected == true => ($"iPhone connected · {s.Link.Status?.Model}", "ok"),
-            SourceKind.Device => (s.LinkError ?? "Waiting for iPhone…", s.LinkError is null ? "warn" : "bad"),
+            SourceKind.Device when s.Link?.IsConnected == true => ($"Phone connected · {s.Link.Status?.Model}", "ok"),
+            SourceKind.Device => (s.LinkError ?? "Waiting for phone…", s.LinkError is null ? "warn" : "bad"),
             _ => ("No measuring device", "idle"),
         };
         if (s.Calibration is null) (CalibrationText, CalibrationStatus) = ("Not calibrated", "bad");

@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.5] — 2026-12-15 — Android measuring app (unvalidated)
+
+### Added
+- **Android measuring app** (`apps/android`, Kotlin, Camera2, Android 8.0+). Features:
+  - QR or manual pairing;
+  - pinned-certificate WSS link with HMAC-signed messages;
+  - device secret in the Android Keystore;
+  - single-capture luma frames with exposure, focus and white-balance locks;
+  - gravity/gyroscope pose;
+  - upright rotation of frames and intrinsics;
+  - live measurement stream.
+  Distributed as a signed APK. 15 unit tests (golden vectors shared with C#/Swift, RFC 5869 HKDF). An interop test runs the Kotlin client against the real desktop link server (14 checks). **Not yet run on a physical phone.**
+- Protocol: `start_measurement_stream {fps}` / `stop_measurement_stream`, and an optional `commandId` on frames that answer `capture_measurement`. Updated in PROTOCOL.md, C#, Swift and Kotlin.
+
+### Changed
+- **Captures are matched to their command.** The desktop accepts only the frame whose `commandId` equals the capture command's. A streamed frame, or one taken before the technician switched the lights, can no longer be taken as a reference, ambient or beam capture.
+- Live beam aiming asks the phone to stream while the page is open, and asks again after a reconnect.
+- Desktop wording says "phone" instead of "iPhone". The pairing screen says the phone's normal camera app cannot read the code.
+
 ## [0.1.4] — 2026-12-15 — Copyright holder (unvalidated)
 
 ### Changed

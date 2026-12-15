@@ -8,7 +8,7 @@
 │  Vehicle ──beam──►  Calibrated screen (6 surveyed fiducials)            │
 │                         ▲                                              │
 │                         │ images                                       │
-│              iPhone 15 Pro+ on adjustable stand                        │
+│        Android phone or iPhone 15 Pro+ on adjustable stand             │
 │              (SmartBeam iOS app: camera, LiDAR, Core Motion, ARKit)     │
 │                         │ WSS (TLS, pinned cert, HMAC), local Wi-Fi     │
 │                         ▼                                              │

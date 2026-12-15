@@ -130,16 +130,19 @@ public struct FrameBody: Codable, Equatable, Sendable {
     public var captureTimestampNs: Int64
     /// Lower-case hex SHA-256 of the payload.
     public var payloadSha256: String
+    /// The `commandId` of the `capture_measurement` this frame answers; nil for streamed frames.
+    public var commandId: String?
 
     public init(stream: FrameStream, format: FrameFormat, width: Int, height: Int, exposureDurationS: Double, iso: Double,
                 linear: Bool, clipLevel: Double, exposureLocked: Bool, focusLocked: Bool, whiteBalanceLocked: Bool,
                 pose: PoseBody, intrinsics: [Double]?, distortion: [Double]?, lidarScreenDistanceMm: Double?,
-                captureTimestampNs: Int64, payloadSha256: String) {
+                captureTimestampNs: Int64, payloadSha256: String, commandId: String? = nil) {
         self.stream = stream.rawValue; self.format = format.rawValue; self.width = width; self.height = height
         self.exposureDurationS = exposureDurationS; self.iso = iso; self.linear = linear; self.clipLevel = clipLevel
         self.exposureLocked = exposureLocked; self.focusLocked = focusLocked; self.whiteBalanceLocked = whiteBalanceLocked
         self.pose = pose; self.intrinsics = intrinsics; self.distortion = distortion
         self.lidarScreenDistanceMm = lidarScreenDistanceMm; self.captureTimestampNs = captureTimestampNs; self.payloadSha256 = payloadSha256
+        self.commandId = commandId
     }
 }
 

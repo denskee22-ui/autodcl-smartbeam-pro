@@ -2,7 +2,7 @@ using SmartBeam.Core.Imaging;
 
 namespace SmartBeam.Core.Measurement;
 
-/// <summary>Anything that produces measurement frames: the iPhone link, the simulator, or a recorded-session replay.</summary>
+/// <summary>Anything that produces measurement frames: the phone link, the simulator, or a recorded-session replay.</summary>
 public interface IFrameSource
 {
     DataOrigin Origin { get; }

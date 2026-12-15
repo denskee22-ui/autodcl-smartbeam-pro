@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Headlamp emitting a beam with a cut-off line: same motif as the Windows app icon. 108dp adaptive canvas, 72dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- lamp body -->
+    <path android:fillColor="#FFEDF1F5" android:pathData="M30,40 Q22,40 22,48 L22,60 Q22,68 30,68 L42,68 L42,40 Z" />
+    <!-- beam -->
+    <path android:fillColor="#5519D3F2" android:pathData="M44,44 L86,36 L86,72 L44,64 Z" />
+    <!-- cut-off line with kick-up -->
+    <path android:strokeColor="#FF19D3F2" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M44,52 L64,52 L74,44 L86,44" />
+</vector>

@@ -92,11 +92,16 @@ public partial class LiveAimingViewModel : PageViewModel
             if (IsSim) SyncSimToInspection();
         }
         S.Pipeline?.ResetAveraging();
+        _ = S.SetLiveStreamAsync(true); // a phone streams measurement frames only while this page is open
         Message = S.Inspection is null ? "No active inspection – start one from 'New inspection'." :
                   S.Pipeline is null ? "Not calibrated – complete the calibration wizard before measurements are reported." : "";
     }
 
-    public override void OnNavigatedFrom() => _active = false;
+    public override void OnNavigatedFrom()
+    {
+        _active = false;
+        _ = S.SetLiveStreamAsync(false);
+    }
 
     private void SyncSimToInspection()
     {

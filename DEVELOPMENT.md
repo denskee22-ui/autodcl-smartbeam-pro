@@ -31,7 +31,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 Output:
 
 - `artifacts/publish/AutoDCL-SmartBeam-Pro.exe` (self-contained, win-x64);
-- `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.4.exe`.
+- `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.5.exe`.
 
 Neither is signed. Add Authenticode signing (`signtool`) before distribution.
 
@@ -69,3 +69,16 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Rules of thumb:
 | `DataAndReportTests` | SQLite round trip, DPAPI secrets, calibration JSON, PNG, PDF with watermark |
 
 The top-level `tests/` folder holds cross-component plans: recorded-session replay format and real-device test checklists.
+
+## Android app
+
+See [apps/android/README.md](apps/android/README.md). In short:
+
+```powershell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdk17"
+cd apps\android
+.\gradlew.bat :app:testDebugUnitTest :app:assembleRelease
+..\android\scripts\interop-test.ps1   # Kotlin client against the real desktop link server
+```
+
+The tools live per user: JDK 17 in `%USERPROFILE%\.jdk17`, the Android SDK in `%USERPROFILE%\.android-sdk`, and the release key in `%USERPROFILE%\.smartbeam-android`, which is not in the repository; back it up.

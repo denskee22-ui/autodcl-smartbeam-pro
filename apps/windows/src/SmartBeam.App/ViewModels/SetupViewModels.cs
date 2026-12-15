@@ -74,7 +74,7 @@ public partial class ConnectViewModel(ShellViewModel shell) : PageViewModel(shel
         {
             SourceKind.Simulator => $"Simulator running ({(S.Simulator.IsConnected ? "link up" : "LINK INTERRUPTED")}). All data is synthetic.",
             SourceKind.Device when l?.IsConnected == true => $"Connected: {l.Status!.Model} ({l.Status.DeviceId}) · frames {l.Status.FramesReceived} · rejected {l.Status.MessagesRejected}",
-            SourceKind.Device => S.LinkError ?? "Listening. Waiting for the iPhone to connect… (it reconnects automatically after pairing)",
+            SourceKind.Device => S.LinkError ?? "Listening. Waiting for the phone to connect… (it reconnects automatically after pairing)",
             _ => "Choose a measurement source.",
         };
         var t = l?.LastTelemetry;

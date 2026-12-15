@@ -1,4 +1,4 @@
-AutoDCL SmartBeam Pro 0.1.4 - ENGINEERING PROTOTYPE
+AutoDCL SmartBeam Pro 0.1.5 - ENGINEERING PROTOTYPE
 
 Please read before installing:
 
@@ -12,7 +12,7 @@ Requirements: Windows 10 (1809 or later) or Windows 11, 64-bit. No separate .NET
 
 After installation:
 - "AutoDCL SmartBeam Pro (simulated demo)" opens the app and runs a fully simulated demonstration.
-- To connect an iPhone, open Connect device and generate a pairing QR code. When Windows Firewall asks, allow access on PRIVATE networks only.
+- To connect a phone, install the SmartBeam Android app (APK in the GitHub release), open Connect device and generate a pairing QR code, then scan it in the app. When Windows Firewall asks, allow access on PRIVATE networks only.
 - Data is stored in %LOCALAPPDATA%\AutoDCL\SmartBeamPro. Reports are saved to Documents\AutoDCL SmartBeam Reports.
 - The licence is installed as LICENSE.txt in the program folder.
 

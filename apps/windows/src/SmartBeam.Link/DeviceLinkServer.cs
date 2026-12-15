@@ -117,12 +117,14 @@ public sealed class DeviceLinkServer : IFrameSource, IAsyncDisposable
         return new PairingInvite(host, Port, CertificateFingerprint, token, exp, desktopName);
     }
 
-    public async Task<bool> SendCommandAsync(string name, System.Text.Json.Nodes.JsonObject? args = null)
+    /// <summary>Sends a command to the connected device. Returns the commandId used, or null when no device is connected.</summary>
+    public async Task<string?> SendCommandAsync(string name, System.Text.Json.Nodes.JsonObject? args = null, string? commandId = null)
     {
         var s = _active;
-        if (s is null) return false;
-        await s.SendAsync(MsgType.Command, new CommandBody(name, args, Guid.NewGuid().ToString("N")));
-        return true;
+        if (s is null) return null;
+        commandId ??= Guid.NewGuid().ToString("N");
+        await s.SendAsync(MsgType.Command, new CommandBody(name, args, commandId));
+        return commandId;
     }
 
     private async Task HandleAsync(WebSocket ws, CancellationToken ct)
@@ -251,6 +253,7 @@ public sealed class DeviceLinkServer : IFrameSource, IAsyncDisposable
             DeviceId = s.DeviceId,
             LidarScreenDistanceMm = fb.LidarScreenDistanceMm,
             Intrinsics = intr,
+            CommandId = fb.CommandId,
         });
     }
 

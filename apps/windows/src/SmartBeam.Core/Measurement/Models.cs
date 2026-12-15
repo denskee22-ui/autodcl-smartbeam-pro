@@ -41,6 +41,8 @@ public sealed class MeasurementFrame
     public double? LidarConfidence { get; init; }
     /// <summary>Per-frame intrinsics reported by the device (pixels of this frame), when available.</summary>
     public CameraIntrinsics? Intrinsics { get; init; }
+    /// <summary>The capture_measurement command this frame answers; null for streamed (live) frames and the simulator.</summary>
+    public string? CommandId { get; init; }
 }
 
 /// <summary>A fiducial on the aiming screen with its surveyed position in the screen frame (mm, Y up).</summary>

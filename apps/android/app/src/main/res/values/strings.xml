@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartBeam</string>
+    <string name="disclaimer">Camera brightness is relative (not lux or candela). Every measurement is made and judged on the workstation; results are preliminary diagnostic values, not an approved roadworthiness test.</string>
+</resources>

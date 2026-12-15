@@ -1,8 +1,8 @@
 # AutoDCL SmartBeam Pro
 
-**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.4**
+**AI-ready automotive headlight aiming and beam analysis — engineering prototype 0.1.5**
 
-An iPhone 15 Pro or newer (LiDAR-equipped) on an adjustable stand images the vehicle's beam on a calibrated screen. A Windows workstation app registers the screen and detects the cut-off, elbow and hot-spot. It computes vertical/horizontal aim with expanded uncertainty and guides the technician to the selected target.
+A phone on an adjustable stand images the vehicle's beam on a calibrated screen: an Android phone (app built, sideloaded APK) or an iPhone 15 Pro or newer (LiDAR; source only). A Windows workstation app registers the screen and detects the cut-off, elbow and hot-spot. It computes vertical/horizontal aim with expanded uncertainty and guides the technician to the selected target.
 
 > ⚠️ **Status: unvalidated engineering prototype.** Reports are *preliminary diagnostic and adjustment-assistance reports*, not roadworthiness certificates. Camera brightness is **relative**, not lux or candela. Accuracy is not yet established; see [VALIDATION.md](VALIDATION.md).
 
@@ -20,9 +20,10 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | Area | State |
 |---|---|
 | Windows app (WPF, .NET 10): 13 screens, simulator, calibration wizard, live aiming, analysis, comparison, history, PDF reports, device pairing | ✅ built, run, screenshot-checked |
-| Measurement core (homography, lens model, cut-off/elbow/hot-spot, uncertainty, guard-banded decisions, sourced rule catalogue) | ✅ 58 automated tests passing |
-| Secure device link (WSS, pinned cert, pairing, HMAC) | ✅ desktop side, tested over loopback |
+| Measurement core (homography, lens model, cut-off/elbow/hot-spot, uncertainty, guard-banded decisions, sourced rule catalogue) | ✅ 63 automated tests passing |
+| Secure device link (WSS, pinned cert, pairing, HMAC) | ✅ desktop side tested over loopback; Android client tested against the real desktop server |
 | Single-file `AutoDCL-SmartBeam-Pro.exe` + Inno Setup installer | ✅ built by `scripts/build-release.ps1` (unsigned) |
+| Android measuring app (Kotlin, Camera2) | 🟡 signed APK built, unit + interop tests pass; **not yet run on a physical phone** |
 | iOS companion (Swift/SwiftUI) | 🟡 source + XcodeGen project; **not compiled** (needs a Mac) |
 | AI / Core ML | 🟡 training pipeline + synthetic data; **no model**, shown as unavailable |
 | Hardware stand, BOM, calibration targets | 📄 design documents (prototype targets) |
@@ -33,6 +34,7 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | Path | Contents |
 |---|---|
 | `apps/windows/` | .NET solution: Core, Simulation, Protocol, Link, Data, Reporting, App, tests |
+| `apps/android/` | Kotlin Android app (Camera2, OkHttp, ZXing), unit tests, desktop interop harness |
 | `apps/ios/` | SwiftUI app, SmartBeamKit package, XcodeGen `project.yml`, Mac build steps |
 | `shared/protocol/` | link protocol v1, JSON schema, photometer interface |
 | `shared/measurement-spec/` | coordinate system, signs, units, decision rule, quality codes |
@@ -53,9 +55,9 @@ dotnet run --project apps/windows/src/SmartBeam.App -- --demo
 | # | Deliverable | Location |
 |---|---|---|
 | 1 | Windows source | `apps/windows/` |
-| 2 | iOS source | `apps/ios/` (not compiled) |
+| 2 | Phone apps | `apps/android/` (signed APK in the GitHub release; not yet run on a phone), `apps/ios/` (not compiled) |
 | 3 | `AutoDCL-SmartBeam-Pro.exe` | `artifacts/publish/` (build output) |
-| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.4.exe` (build output) |
+| 4 | Windows installer | `artifacts/AutoDCL-SmartBeam-Pro-Setup-0.1.5.exe` (build output) |
 | 5 | Xcode project & deployment | `apps/ios/project.yml`, `apps/ios/README.md` |
 | 6 | Simulation mode | `SmartBeam.Simulation`, `--demo` |
 | 7 | Calibration target design | `assets/calibration-target/`, `hardware/calibration-screen-specification.md` |

@@ -3,7 +3,7 @@ using SmartBeam.Core.Measurement;
 namespace SmartBeam.Simulation;
 
 /// <summary>
-/// A virtual measuring device that emits frames through the same IFrameSource interface as the iPhone link.
+/// A virtual measuring device that emits frames through the same IFrameSource interface as the phone link.
 /// All frames carry DataOrigin.Simulated and DeviceId "SIMULATOR".
 /// </summary>
 public sealed class SimulatedDevice : IFrameSource, IDisposable

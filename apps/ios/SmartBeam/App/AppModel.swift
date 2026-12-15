@@ -38,6 +38,7 @@ final class AppModel: ObservableObject {
     let deviceId: String
     private let credentials = LinkCredentialStore()
     private var pollTask: Task<Void, Never>?
+    private var streamTask: Task<Void, Never>?
 
     init() {
         deviceId = DeviceIdentity.deviceId()
@@ -163,8 +164,9 @@ final class AppModel: ObservableObject {
                 tab = .measure
                 let useRaw = preferRaw && (capabilities?.supportsRaw ?? false)
                 for _ in 0..<count {
-                    let frame: CapturedFrame
+                    var frame: CapturedFrame
                     if useRaw { frame = try await camera.captureRawFrame() } else { frame = try await camera.captureLumaFrame() }
+                    frame.body.commandId = cmd.commandId // the desktop accepts only the frame that answers its command
                     try await link.sendFrame(frame)
                 }
                 let fmt = useRaw ? FrameFormat.gray16leLinear.rawValue : FrameFormat.gray8Srgb.rawValue
@@ -172,6 +174,24 @@ final class AppModel: ObservableObject {
                 lastCapture = "\(purpose): \(count) × \(fmt) at \(Date().formatted(date: .omitted, time: .standard))\(note)"
                 append("Captured \(lastCapture ?? "")")
                 return (true, "\(count) \(fmt) frame(s)\(note)")
+
+            case "start_measurement_stream":
+                // Live beam aiming: send measurement frames (no commandId) at ≤ fps until stopped.
+                let fps = min(max(cmd.double("fps") ?? 2, 0.2), 5)
+                try await coordinator.switchTo(.measurement)
+                tab = .measure
+                streamTask?.cancel()
+                streamTask = Task { [weak self] in
+                    while !Task.isCancelled, let self {
+                        if let frame = try? await self.camera.captureLumaFrame() { try? await self.link.sendFrame(frame) }
+                        try? await Task.sleep(nanoseconds: UInt64(1_000_000_000 / fps))
+                    }
+                }
+                return (true, String(format: "streaming at %.1f fps", fps))
+
+            case "stop_measurement_stream":
+                streamTask?.cancel(); streamTask = nil
+                return (true, nil)
 
             case "set_exposure":
                 guard let d = cmd.double("durationS"), let iso = cmd.double("iso"), d > 0, iso > 0 else {

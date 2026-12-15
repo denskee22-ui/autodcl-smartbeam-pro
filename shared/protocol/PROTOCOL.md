@@ -1,9 +1,9 @@
 # SmartBeam Device Link Protocol — version 1
 
-Transport between the iPhone measuring device and the Windows workstation, on the local network only. Reference implementations:
+Transport between the phone (iPhone or Android) measuring device and the Windows workstation, on the local network only. Reference implementations:
 
 - desktop: `apps/windows/src/SmartBeam.Protocol`, `SmartBeam.Link`;
-- device: `apps/ios/SmartBeam/Link/LinkClient.swift`;
+- device: `apps/ios/SmartBeam/Link/LinkClient.swift` (iOS), `apps/android/app/src/main/java/com/autodcl/smartbeam/link/LinkClient.kt` (Android);
 - conformance client: `apps/windows/tests/SmartBeam.Tests/LinkTests.cs` (`TestDeviceClient`).
 
 ## Transport
@@ -12,6 +12,7 @@ Transport between the iPhone measuring device and the Windows workstation, on th
 - The desktop presents a **self-signed ECDSA P-256 certificate**, stored in `CurrentUser\My` with friendly name "AutoDCL SmartBeam Pro device link".
 - The device trusts **only** the SHA-256 fingerprint (of the DER certificate) received in the pairing QR code. It does **not** trust the CA chain.
 - iOS uses Network.framework (`NWProtocolWebSocket` + `sec_protocol_options_set_verify_block`). ATS does not apply to it.
+- Android uses OkHttp with a trust manager that accepts only the pinned fingerprint (host name checks are replaced by the pin).
 
 ## Pairing QR code
 
@@ -53,7 +54,7 @@ Error codes: `PROTOCOL`, `VERSION`, `PAIRING_TOKEN`, `NOT_PAIRED`, `AUTH`. Secre
 | `capabilities` | D→W | `CapabilitiesBody`: model, system version, hasLidar, supportsSceneDepth, supportsRaw, maxBracketCount, ISO/exposure ranges, lenses, max resolution |
 | `telemetry` | D→W | `TelemetryBody`: pose {pitch, roll, yaw, rotationRate, userAccel, gravity xyz}, trackingState, LiDAR screen distance and confidence, battery, thermal state, exposure/ISO/lens position, lock flags. 5–10 Hz. |
 | `frame` (binary) | D→W | `[uint32 BE header length][envelope JSON][payload]`. Header body = `FrameBody`. |
-| `command` | W→D | `{name, args, commandId}`. Names: `start_preview`, `stop_preview`, `capture_measurement {purpose: reference/ambient/beam, count}`, `set_exposure {durationS, iso}`, `lock {exposure, focus, whiteBalance}`, `start_ar_alignment`, `stop_ar_alignment` |
+| `command` | W→D | `{name, args, commandId}`. Names: `start_preview`, `stop_preview`, `capture_measurement {purpose: reference/ambient/beam, count}`, `start_measurement_stream {fps}`, `stop_measurement_stream`, `set_exposure {durationS, iso}`, `lock {exposure, focus, whiteBalance}`, `start_ar_alignment`, `stop_ar_alignment` |
 | `ack` | D→W | `{commandId, ok, message}` |
 | `ping`/`pong` | both | `{echoTs}`. RTT is shown as connection quality. |
 
@@ -72,6 +73,7 @@ Error codes: `PROTOCOL`, `VERSION`, `PAIRING_TOKEN`, `NOT_PAIRED`, `AUTH`. Secre
 | `lidarScreenDistanceMm` | median of high-confidence LiDAR samples in the central region, when within reliable range |
 | `captureTimestampNs` | device monotonic clock |
 | `payloadSha256` | hex SHA-256 of the payload; the desktop rejects a mismatch |
+| `commandId` | the `commandId` of the `capture_measurement` this frame answers; absent for streamed frames |
 
 ## Clarifications (normative)
 
@@ -83,7 +85,8 @@ Error codes: `PROTOCOL`, `VERSION`, `PAIRING_TOKEN`, `NOT_PAIRED`, `AUTH`. Secre
   Sequence and MAC checks apply only after `auth_ok`.
 - The desktop's `dev` is `"desktop"`.
 - **RTT** is computed by the sender of `ping` from the `echoTs` returned in `pong`, never from the peer's clock. The desktop pings every 2 s; the device pings independently.
-- **`capture_measurement`.** The desktop sends `count = 1` and consumes the next measurement frame. Multi-frame captures are issued as repeated commands.
+- **`capture_measurement`.** The desktop sends `count = 1` and accepts **only** a measurement frame whose `commandId` equals the command's. Streamed frames, or frames taken before the technician changed the lighting, never satisfy a capture. Multi-frame captures are issued as repeated commands.
+- **`start_measurement_stream {fps}` / `stop_measurement_stream`.** Live beam aiming: the device sends measurement frames (no `commandId`) at up to `fps` (desktop sends 2) until stopped or disconnected. The desktop re-sends the start after a reconnect.
 - **`set_exposure`** args: `durationS` (s), `iso`. **`lock`** args: optional booleans `exposure`, `focus`, `whiteBalance`.
 - **`ack`** is logged by the desktop (informational).
 - **Limits.** The desktop rejects messages > 64 MiB and frames > 8192 px per side. The device bins full-resolution stills to ≤ 4032 px wide.

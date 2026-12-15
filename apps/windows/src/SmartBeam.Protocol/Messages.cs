@@ -97,6 +97,7 @@ public sealed record FrameBody(
     double[]? Distortion,          // k1, k2, p1, p2, k3 when known
     double? LidarScreenDistanceMm,
     long CaptureTimestampNs,       // device monotonic clock
-    string PayloadSha256);
+    string PayloadSha256,
+    string? CommandId = null);     // set when the frame answers a capture_measurement command (its commandId); null for streamed frames
 
 public sealed record CommandBody(string Name, JsonObject? Args = null, string? CommandId = null);
